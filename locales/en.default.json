@@ -13,12 +13,6 @@
     "comment_form_submit": "Post",
     "comment_form_title": "Add a comment"
   },
-  "cart": {
-    "checkout": "Checkout",
-    "title": "Cart",
-    "update": "Update",
-    "remove": "Remove"
-  },
   "customers": {
     "login": {
       "email": "Email",
@@ -44,10 +38,7 @@
   },
   "search": {
     "title": "Search",
-    "placeholder": "Search articles, pages, or products",
-    "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "submit": "Search"
   },
   "wave": {
     "catalog": {
@@ -85,6 +76,12 @@
       "gallery": "Images of {{ title }}",
       "show_image": "Show image {{ number }}",
       "error": "The product could not be added. Please try again."
+    },
+    "close": "Close",
+    "cart": {
+      "quantity": "Quantity of {{ title }}",
+      "remove": "Remove {{ title }}",
+      "error": "The cart could not be updated. Please try again."
     }
   }
 }

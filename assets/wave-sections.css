@@ -224,6 +224,81 @@ a.wave-announcement__message:hover {
   font-size: 1rem;
 }
 
+/* Paneles: bolsa y buscador */
+.wave-dialog {
+  position: fixed;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+}
+
+.wave-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.55);
+}
+
+.wave-dialog__close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 -0.75rem 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.wave-dialog__close:hover {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave-dialog,
+  .wave-dialog::backdrop {
+    transition:
+      translate 0.3s ease-out,
+      opacity 0.3s ease-out,
+      display 0.3s allow-discrete,
+      overlay 0.3s allow-discrete;
+  }
+
+  .wave-dialog::backdrop {
+    opacity: 0;
+  }
+
+  .wave-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  .wave-cart--drawer {
+    translate: 100% 0;
+  }
+
+  .wave-search--panel {
+    translate: 0 -100%;
+  }
+
+  .wave-dialog[open] {
+    translate: none;
+  }
+
+  @starting-style {
+    .wave-dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .wave-cart--drawer[open] {
+      translate: 100% 0;
+    }
+
+    .wave-search--panel[open] {
+      translate: 0 -100%;
+    }
+  }
+}
+
 /* Encabezado de sección */
 .wave-section__inner {
   max-width: 90rem;

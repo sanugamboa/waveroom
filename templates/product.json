@@ -53,7 +53,7 @@
         "sold_out_label": "Agotado",
         "show_quantity": true,
         "show_payment_button": false,
-        "after_add": "stay",
+        "after_add": "drawer",
         "added_message": "Añadido a la bolsa.",
         "cart_link_label": "Ver bolsa",
         "specs_heading": "Especificaciones",

@@ -391,15 +391,19 @@
       "type": "select",
       "id": "after_add",
       "label": "Al añadir",
-      "default": "stay",
+      "default": "drawer",
       "options": [
+        {
+          "value": "drawer",
+          "label": "Abrir la bolsa lateral"
+        },
         {
           "value": "stay",
           "label": "Seguir en la página"
         },
         {
           "value": "cart",
-          "label": "Ir a la bolsa"
+          "label": "Ir a la página del carrito"
         }
       ]
     },
@@ -407,7 +411,8 @@
       "type": "text",
       "id": "added_message",
       "label": "Mensaje de confirmación",
-      "default": "Añadido a la bolsa."
+      "default": "Añadido a la bolsa.",
+      "info": "Se muestra si eliges seguir en la página."
     },
     {
       "type": "text",

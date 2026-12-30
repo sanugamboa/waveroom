@@ -1,0 +1,177 @@
+{%- comment -%}
+  Buscador de WAVEROOM. Al escribir, wave-search.js pide los productos a la
+  sección wave-search-results. Sin JavaScript, la lupa lleva a la página de búsqueda.
+{%- endcomment -%}
+
+{{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
+{{ 'wave-sections.css' | asset_url | stylesheet_tag }}
+{{ 'wave-search.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-search.js' | asset_url }}" type="module"></script>
+
+<dialog
+  class="wave-section wave-dialog wave-search wave-search--panel"
+  id="wave-search"
+  aria-label="{{ 'search.title' | t }}"
+  data-url="{{ routes.predictive_search_url }}"
+  data-limit="{{ section.settings.limit }}"
+  scroll-lock
+  style="
+    --wave-background: {{ section.settings.background_color }};
+    --wave-foreground: {{ section.settings.text_color }};
+    --wave-secondary: {{ section.settings.secondary_color }};
+    --wave-card: {{ section.settings.card_color }};
+    --wave-accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="wave-section__inner">
+    <div class="wave-search__head">
+      <p class="wave-mono">{{ section.settings.eyebrow | escape }}</p>
+      <button class="wave-dialog__close" type="button" data-dialog-close aria-label="{{ 'wave.close' | t }}">
+        <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-close.svg' | inline_asset_content }}</span>
+      </button>
+    </div>
+
+    {% render 'wave-search-form', id: 'wave-search-input', placeholder: section.settings.placeholder %}
+
+    <p class="wave-visually-hidden" role="status" data-search-status></p>
+
+    {% if section.settings.collections.count > 0 %}
+      <div data-search-suggestions>
+        <h2 class="wave-search__heading">{{ section.settings.suggestions_heading | escape }}</h2>
+        <ul class="wave-search__chips" role="list">
+          {% for collection in section.settings.collections %}
+            <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div data-search-found hidden>
+      <h2 class="wave-search__heading">{{ section.settings.results_heading | escape }}</h2>
+      <div data-search-results></div>
+      <a class="wave-search__all" href="{{ routes.search_url }}" data-search-all>
+        <span>{{ section.settings.all_label | escape }}</span>
+        <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-arrow-link.svg' | inline_asset_content }}</span>
+      </a>
+    </div>
+
+    <p class="wave-search__empty" data-search-empty hidden>{{ section.settings.empty_text | escape }}</p>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "Wave buscador",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Campo"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Antetítulo",
+      "default": "Buscar"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Texto de ayuda",
+      "default": "¿Qué quieres escuchar?"
+    },
+    {
+      "type": "header",
+      "content": "Sugerencias"
+    },
+    {
+      "type": "text",
+      "id": "suggestions_heading",
+      "label": "Título",
+      "default": "Explora por categoría"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Colecciones",
+      "info": "Se muestran antes de escribir.",
+      "limit": 6
+    },
+    {
+      "type": "header",
+      "content": "Resultados"
+    },
+    {
+      "type": "text",
+      "id": "results_heading",
+      "label": "Título",
+      "default": "Productos"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Productos como máximo",
+      "default": 4,
+      "min": 2,
+      "max": 8,
+      "step": 1
+    },
+    {
+      "type": "text",
+      "id": "all_label",
+      "label": "Enlace a todos los resultados",
+      "default": "Ver todos los resultados"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Mensaje sin resultados",
+      "default": "No encontramos productos con esa búsqueda."
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo",
+      "default": "#101010"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto",
+      "default": "#F6F4ED"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Texto secundario",
+      "default": "#D2D0C8"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Fondo de las fotos",
+      "default": "#EAE6DC"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Acento",
+      "default": "#D5FA43"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wave buscador"
+    }
+  ]
+}
+{% endschema %}

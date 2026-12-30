@@ -1,0 +1,205 @@
+/* Buscador de WAVEROOM: panel superior y página de resultados */
+.wave-dialog.wave-search--panel {
+  inset: 0 0 auto;
+  width: 100%;
+  max-height: 100dvh;
+  overflow-y: auto;
+}
+
+.wave-search--panel > .wave-section__inner {
+  padding-block: 1.25rem 3rem;
+}
+
+.wave-search .wave-mono {
+  color: var(--wave-accent);
+}
+
+.wave-search__head {
+  display: flex;
+  align-items: center;
+}
+
+.wave-search__title {
+  padding-block: 1rem 0.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+}
+
+.wave-search__form {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-bottom: 2px solid var(--wave-accent);
+}
+
+.wave-search__form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 3.75vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  appearance: none;
+}
+
+.wave-search__form input::placeholder {
+  color: var(--wave-secondary);
+  opacity: 0.55;
+}
+
+.wave-search__form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.wave-search__form button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background-color: var(--wave-accent);
+  color: var(--wave-background);
+  cursor: pointer;
+}
+
+.wave-search__form button:hover {
+  background-color: var(--wave-foreground);
+}
+
+.wave-search button:focus-visible {
+  outline: 2px solid var(--wave-foreground);
+  outline-offset: 3px;
+}
+
+.wave-search__heading {
+  padding-block: 2rem 1rem;
+  color: var(--wave-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+
+.wave-search__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wave-search__chips a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid color-mix(in srgb, var(--wave-foreground) 40%, transparent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wave-search .wave-search__chips a:hover {
+  border-color: var(--wave-accent);
+  background-color: var(--wave-accent);
+  color: var(--wave-background);
+}
+
+.wave-search__results {
+  display: grid;
+  gap: 1rem;
+}
+
+.wave-search__result {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.wave-search__image {
+  flex: none;
+  width: 5rem;
+  aspect-ratio: 1;
+  background-color: var(--wave-card);
+}
+
+.wave-search__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wave-search__copy {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.wave-search__name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.wave-search .wave-search__result:hover .wave-search__name {
+  color: var(--wave-accent);
+}
+
+.wave-search__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.wave-search__empty {
+  padding-top: 2rem;
+}
+
+/* Página de resultados */
+.wave-search-page__text {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--wave-foreground) 20%, transparent);
+  text-decoration: none;
+}
+
+.wave-search-page__text:hover {
+  border-color: currentcolor;
+}
+
+.wave-search-page__pages {
+  padding-top: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .wave-search__results {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .wave-search__result {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wave-search__image {
+    width: 100%;
+  }
+}

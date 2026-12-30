@@ -13,12 +13,6 @@
     "comment_form_submit": "Publicar",
     "comment_form_title": "Añadir un comentario"
   },
-  "cart": {
-    "checkout": "Pagar",
-    "title": "Carrito",
-    "update": "Actualizar",
-    "remove": "Eliminar"
-  },
   "customers": {
     "login": {
       "email": "Correo electrónico",
@@ -44,10 +38,7 @@
   },
   "search": {
     "title": "Buscar",
-    "placeholder": "Busca artículos, páginas o productos",
-    "submit": "Buscar",
-    "no_results_html": "No hay resultados para {{ terms }}",
-    "results_for_html": "{{ count }} resultados para {{ terms }}"
+    "submit": "Buscar"
   },
   "wave": {
     "catalog": {
@@ -85,6 +76,12 @@
       "gallery": "Imágenes de {{ title }}",
       "show_image": "Ver imagen {{ number }}",
       "error": "No se pudo añadir el producto. Inténtalo de nuevo."
+    },
+    "close": "Cerrar",
+    "cart": {
+      "quantity": "Cantidad de {{ title }}",
+      "remove": "Eliminar {{ title }}",
+      "error": "No se pudo actualizar la bolsa. Inténtalo de nuevo."
     }
   }
 }

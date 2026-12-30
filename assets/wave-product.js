@@ -88,11 +88,13 @@ class WaveProduct extends HTMLElement {
     added.hidden = true;
     failed.hidden = true;
 
-    /* La respuesta incluye la cabecera, para actualizar el contador de la bolsa */
-    const header = document.querySelector('.wave-header')?.closest('.shopify-section');
-    const headerId = header?.id.replace('shopify-section-', '');
+    /* La respuesta incluye las secciones que muestran la bolsa, para actualizarlas */
+    const ids = [...document.querySelectorAll('[data-cart-live]')]
+      .map((element) => element.closest('.shopify-section')?.id.replace('shopify-section-', ''))
+      .filter((id, i, all) => id && all.indexOf(id) === i);
     const body = new FormData(this.form);
-    if (headerId) body.append('sections', headerId);
+    body.append('sections', ids.join(','));
+    body.append('sections_url', window.location.pathname);
 
     try {
       const response = await fetch(`${this.dataset.cartAddUrl}.js`, {
@@ -107,8 +109,9 @@ class WaveProduct extends HTMLElement {
         window.location.href = this.dataset.cartUrl;
         return;
       }
-      this.updateCartLink(header, result.sections?.[headerId]);
-      added.hidden = false;
+      const open = this.dataset.afterAdd === 'drawer' && Boolean(document.getElementById('wave-cart'));
+      document.dispatchEvent(new CustomEvent('wave:cart-updated', { detail: { sections: result.sections, open } }));
+      added.hidden = open;
     } catch (error) {
       const isServerMessage = error.constructor === Error && error.message;
       failed.textContent = isServerMessage ? error.message : this.dataset.error;
@@ -118,13 +121,6 @@ class WaveProduct extends HTMLElement {
       this.addButton.removeAttribute('aria-busy');
     }
   };
-
-  updateCartLink(header, html) {
-    if (!html) return;
-    const next = new DOMParser().parseFromString(html, 'text/html').querySelector('.wave-header__count');
-    const link = header.querySelector('.wave-header__count')?.parentElement;
-    if (next && link) link.replaceWith(next.parentElement);
-  }
 }
 
 if (!customElements.get('wave-product')) customElements.define('wave-product', WaveProduct);

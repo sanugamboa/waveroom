@@ -1,0 +1,27 @@
+{% doc %}
+  Campo de búsqueda de WAVEROOM, para el panel y la página de resultados.
+
+  @param {string} id - Identificador único del campo
+  @param {string} [placeholder] - Texto de ayuda dentro del campo
+  @param {string} [value] - Búsqueda actual
+
+  @example
+  {% render 'wave-search-form', id: 'search-page', placeholder: '¿Qué quieres escuchar?' %}
+{% enddoc %}
+
+<form class="wave-search__form" action="{{ routes.search_url }}" method="get" role="search">
+  <label class="wave-visually-hidden" for="{{ id }}">{{ 'search.title' | t }}</label>
+  <input
+    id="{{ id }}"
+    type="search"
+    name="q"
+    value="{{ value | escape }}"
+    placeholder="{{ placeholder | escape }}"
+    autocomplete="off"
+    enterkeyhint="search"
+    required
+  >
+  <button type="submit" aria-label="{{ 'search.submit' | t }}">
+    <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-search.svg' | inline_asset_content }}</span>
+  </button>
+</form>

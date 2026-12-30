@@ -23,10 +23,50 @@
         "text_color": "#F6F4ED",
         "accent_color": "#D5FA43"
       }
+    },
+    "cart": {
+      "type": "wave-cart-drawer",
+      "settings": {
+        "heading": "Tu bolsa",
+        "subtotal_label": "Subtotal",
+        "note": "Impuestos y envío calculados al pagar.",
+        "checkout_label": "Comprar",
+        "empty_text": "Tu bolsa está vacía.",
+        "empty_label": "Explorar catálogo",
+        "background_color": "#F6F4ED",
+        "text_color": "#101010",
+        "secondary_color": "#57564E",
+        "card_color": "#EAE6DC",
+        "accent_color": "#D5FA43"
+      }
+    },
+    "search": {
+      "type": "wave-search",
+      "settings": {
+        "eyebrow": "Buscar",
+        "placeholder": "¿Qué quieres escuchar?",
+        "suggestions_heading": "Explora por categoría",
+        "results_heading": "Productos",
+        "limit": 4,
+        "all_label": "Ver todos los resultados",
+        "empty_text": "No encontramos productos con esa búsqueda.",
+        "background_color": "#101010",
+        "text_color": "#F6F4ED",
+        "secondary_color": "#D2D0C8",
+        "card_color": "#EAE6DC",
+        "accent_color": "#D5FA43",
+        "collections": [
+          "auriculares",
+          "altavoces",
+          "ear-buds"
+        ]
+      }
     }
   },
   "order": [
     "announcement",
-    "header"
+    "header",
+    "cart",
+    "search"
   ]
 }

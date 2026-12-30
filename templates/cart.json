@@ -2,7 +2,19 @@
   "sections": {
     "main": {
       "type": "main-cart",
-      "settings": {}
+      "settings": {
+        "heading": "Tu bolsa",
+        "subtotal_label": "Subtotal",
+        "note": "Impuestos y envío calculados al pagar.",
+        "checkout_label": "Comprar",
+        "empty_text": "Tu bolsa está vacía.",
+        "empty_label": "Explorar catálogo",
+        "background_color": "#F6F4ED",
+        "text_color": "#101010",
+        "secondary_color": "#57564E",
+        "card_color": "#EAE6DC",
+        "accent_color": "#D5FA43"
+      }
     }
   },
   "order": [

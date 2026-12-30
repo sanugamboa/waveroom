@@ -1,0 +1,126 @@
+{% doc %}
+  Contenido de la bolsa: artículos, subtotal y botón de compra. Lo comparten el
+  panel lateral y la página del carrito. wave-cart.js lo sustituye al cambiar.
+
+  @param {object} texts - Ajustes de la sección con los textos de la bolsa
+
+  @example
+  {% render 'wave-cart-contents', texts: section.settings %}
+{% enddoc %}
+
+<div class="wave-cart__contents" data-cart-live="contents">
+  {% if cart.item_count == 0 %}
+    <div class="wave-cart__empty">
+      <p>{{ texts.empty_text | escape }}</p>
+      {% if texts.empty_label != blank %}
+        <a class="wave-cart__button" href="{{ texts.empty_link | default: routes.all_products_collection_url }}">
+          <span>{{ texts.empty_label | escape }}</span>
+          <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-arrow-card.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+    </div>
+  {% else %}
+    <form class="wave-cart__form" action="{{ routes.cart_url }}" method="post">
+      <ul class="wave-cart__items" role="list">
+        {% for item in cart.items %}
+          {%- assign rule = item.variant.quantity_rule -%}
+          <li class="wave-cart__item">
+            <a class="wave-cart__image" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 240, height: 240, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+              {%- endif -%}
+            </a>
+
+            <div class="wave-cart__details">
+              <a class="wave-cart__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p class="wave-cart__meta">{{ item.variant.title | escape }}</p>
+              {% endunless %}
+              {% for property in item.properties %}
+                {%- assign first_character = property.first | slice: 0 -%}
+                {% if property.last != blank and first_character != '_' %}
+                  <p class="wave-cart__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                {% endif %}
+              {% endfor %}
+              {% for allocation in item.line_level_discount_allocations %}
+                <p class="wave-cart__meta">{{ allocation.discount_application.title | escape }}</p>
+              {% endfor %}
+
+              <div class="wave-cart__quantity">
+                <button
+                  id="{{ section.id }}-minus-{{ forloop.index }}"
+                  type="button"
+                  data-cart-step="-1"
+                  aria-label="{{ 'wave.product.decrease' | t }}"
+                  {% if item.quantity <= rule.min %}
+                    disabled
+                  {% endif %}
+                >
+                  <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-minus.svg' | inline_asset_content }}</span>
+                </button>
+                <input
+                  id="{{ section.id }}-quantity-{{ forloop.index }}"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  step="{{ rule.increment | default: 1 }}"
+                  inputmode="numeric"
+                  data-cart-line="{{ item.key }}"
+                  aria-label="{{ 'wave.cart.quantity' | t: title: item.product.title | escape }}"
+                >
+                <button
+                  id="{{ section.id }}-plus-{{ forloop.index }}"
+                  type="button"
+                  data-cart-step="1"
+                  aria-label="{{ 'wave.product.increase' | t }}"
+                >
+                  <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-plus.svg' | inline_asset_content }}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wave-cart__side">
+              <a
+                class="wave-cart__remove"
+                href="{{ item.url_to_remove }}"
+                data-cart-remove="{{ item.key }}"
+                aria-label="{{ 'wave.cart.remove' | t: title: item.product.title | escape }}"
+              >
+                <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-close.svg' | inline_asset_content }}</span>
+              </a>
+              <p class="wave-cart__price">
+                {% if item.original_line_price > item.final_line_price %}
+                  <span class="wave-visually-hidden">{{ 'wave.product.regular_price' | t }}</span>
+                  <s>{{ item.original_line_price | money_without_trailing_zeros }}</s>
+                  <span class="wave-visually-hidden">{{ 'wave.product.sale_price' | t }}</span>
+                {% endif %}
+                {{ item.final_line_price | money_without_trailing_zeros }}
+              </p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="wave-cart__summary">
+        {% for discount in cart.cart_level_discount_applications %}
+          <p class="wave-cart__discount">
+            <span>{{ discount.title | escape }}</span>
+            <span>-{{ discount.total_allocated_amount | money_without_trailing_zeros }}</span>
+          </p>
+        {% endfor %}
+        <p class="wave-cart__total">
+          <span>{{ texts.subtotal_label | escape }}</span>
+          <strong>{{ cart.total_price | money_without_trailing_zeros }}</strong>
+        </p>
+        {% if texts.note != blank %}
+          <p class="wave-cart__meta">{{ texts.note | escape }}</p>
+        {% endif %}
+        <button class="wave-cart__button" type="submit" name="checkout">
+          <span>{{ texts.checkout_label | escape }}</span>
+          <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-arrow-card.svg' | inline_asset_content }}</span>
+        </button>
+      </div>
+    </form>
+  {% endif %}
+</div>

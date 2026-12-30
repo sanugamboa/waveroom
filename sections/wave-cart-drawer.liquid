@@ -1,0 +1,147 @@
+{%- comment -%}
+  Bolsa lateral de WAVEROOM. Se abre desde la cabecera y al añadir un producto.
+  En la página del carrito no hace falta: su contenido ya es la bolsa.
+{%- endcomment -%}
+
+{{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
+{{ 'wave-sections.css' | asset_url | stylesheet_tag }}
+{{ 'wave-cart.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign count = cart.item_count
+  if count < 10
+    assign count = count | prepend: '0'
+  endif
+-%}
+
+{% unless request.page_type == 'cart' %}
+<dialog
+  class="wave-section wave-dialog wave-cart wave-cart--drawer"
+  id="wave-cart"
+  aria-labelledby="wave-cart-heading"
+  scroll-lock
+  style="
+    --wave-background: {{ section.settings.background_color }};
+    --wave-foreground: {{ section.settings.text_color }};
+    --wave-secondary: {{ section.settings.secondary_color }};
+    --wave-card: {{ section.settings.card_color }};
+    --wave-accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="wave-cart__head">
+    <h2 class="wave-cart__heading" id="wave-cart-heading" tabindex="-1">{{ section.settings.heading | escape }}</h2>
+    <span class="wave-mono" data-cart-live="count" aria-hidden="true">/ {{ count }}</span>
+    <button class="wave-dialog__close" type="button" data-dialog-close aria-label="{{ 'wave.close' | t }}">
+      <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-close.svg' | inline_asset_content }}</span>
+    </button>
+  </div>
+  <p class="wave-cart__status" role="alert" data-cart-status></p>
+  {% render 'wave-cart-contents', texts: section.settings %}
+</dialog>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Wave bolsa",
+  "limit": 1,
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Textos"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Tu bolsa"
+    },
+    {
+      "type": "text",
+      "id": "subtotal_label",
+      "label": "Subtotal",
+      "default": "Subtotal"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Nota",
+      "default": "Impuestos y envío calculados al pagar.",
+      "info": "Vacío: no se muestra."
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Botón de compra",
+      "default": "Comprar",
+      "info": "Lleva al checkout."
+    },
+    {
+      "type": "header",
+      "content": "Bolsa vacía"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Mensaje",
+      "default": "Tu bolsa está vacía."
+    },
+    {
+      "type": "text",
+      "id": "empty_label",
+      "label": "Texto del botón",
+      "default": "Explorar catálogo",
+      "info": "Vacío: oculta el botón."
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "Enlace del botón",
+      "info": "Vacío: lleva al catálogo completo."
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo",
+      "default": "#F6F4ED"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto",
+      "default": "#101010"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Texto secundario",
+      "default": "#57564E"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Fondo de las fotos",
+      "default": "#EAE6DC"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Botón",
+      "default": "#D5FA43"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wave bolsa"
+    }
+  ]
+}
+{% endschema %}

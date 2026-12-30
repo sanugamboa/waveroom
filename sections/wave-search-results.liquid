@@ -1,0 +1,47 @@
+{%- comment -%}
+  Resultados del buscador mientras se escribe. No se añade a ninguna plantilla:
+  wave-search.js la pide a la API de búsqueda predictiva por su nombre.
+{%- endcomment -%}
+
+{%- assign products = predictive_search.resources.products -%}
+
+<ul
+  class="wave-search__results"
+  role="list"
+  data-count="{{ products.size }}"
+  data-status="{{ 'wave.catalog.count' | t: count: products.size }}"
+>
+  {% for product in products %}
+    <li>
+      <a class="wave-search__result" href="{{ product.url }}">
+        <span class="wave-search__image">
+          {%- if product.featured_image -%}
+            {{
+              product.featured_image
+              | image_url: width: 600, height: 600, crop: 'center'
+              | image_tag: widths: '200, 400, 600', sizes: '(max-width: 767px) 80px, 280px', alt: ''
+            }}
+          {%- endif -%}
+        </span>
+        <span class="wave-search__copy">
+          <span class="wave-search__name">{{ product.title | escape }}</span>
+          <span>
+            {%- assign price = product.price | money_without_trailing_zeros -%}
+            {%- if product.price_varies -%}
+              {{ 'wave.product.from_price_html' | t: price: price }}
+            {%- else -%}
+              {{ price }}
+            {%- endif -%}
+          </span>
+        </span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+{% schema %}
+{
+  "name": "Wave resultados",
+  "settings": []
+}
+{% endschema %}

@@ -2,6 +2,8 @@
 
 {{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
 {{ 'wave-sections.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-dialog.js' | asset_url }}" type="module"></script>
+<script src="{{ 'wave-cart.js' | asset_url }}" type="module"></script>
 
 {%- assign menu = section.settings.menu -%}
 
@@ -71,7 +73,12 @@
 
     <div class="wave-header__actions">
       {% if section.settings.show_search %}
-        <a class="wave-header__action" href="{{ routes.search_url }}" aria-label="{{ 'wave.header.search' | t }}">
+        <a
+          class="wave-header__action"
+          href="{{ routes.search_url }}"
+          data-dialog-open="wave-search"
+          aria-label="{{ 'wave.header.search' | t }}"
+        >
           <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-search.svg' | inline_asset_content }}</span>
         </a>
       {% endif %}
@@ -79,6 +86,10 @@
       <a
         class="wave-header__action"
         href="{{ routes.cart_url }}"
+        data-dialog-open="wave-cart"
+        data-cart-live="link"
+        data-cart-change-url="{{ routes.cart_change_url }}"
+        data-cart-error="{{ 'wave.cart.error' | t }}"
         aria-label="{{ 'wave.header.cart' | t: count: cart.item_count }}"
       >
         <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-bag.svg' | inline_asset_content }}</span>

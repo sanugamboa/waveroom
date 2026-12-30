@@ -2,7 +2,22 @@
   "sections": {
     "main": {
       "type": "main-search",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Buscar",
+        "heading": "Encuentra tu sonido.",
+        "placeholder": "¿Qué quieres escuchar?",
+        "empty_text": "No hay resultados. Prueba con otra palabra o explora el catálogo.",
+        "empty_label": "Explorar catálogo",
+        "show_description": true,
+        "background_color": "#101010",
+        "text_color": "#F6F4ED",
+        "secondary_color": "#D2D0C8",
+        "accent_color": "#D5FA43",
+        "results_background": "#F6F4ED",
+        "results_text": "#101010",
+        "results_secondary": "#57564E",
+        "card_color": "#EAE6DC"
+      }
     }
   },
   "order": [
