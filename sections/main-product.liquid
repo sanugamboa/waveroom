@@ -1,45 +1,583 @@
-<div class="page-container">
-  <div class="product-images">
-    {% for image in product.images %}
-      {% render 'image', class: 'product-image', image: image %}
-    {% endfor %}
-  </div>
+{%- comment -%}
+  Página de producto de WAVEROOM. La plantilla es común a todos los productos:
+  lo propio de cada uno se edita en su bloque "Ficha de producto". Sin ficha,
+  se usan los datos del producto en Shopify.
+{%- endcomment -%}
 
-  <div class="product-info">
-    <h1>{{ product.title }}</h1>
-    <p>{{ product.price | money }}</p>
-    <p>{{ product.description }}</p>
-  </div>
+{{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
+{{ 'wave-sections.css' | asset_url | stylesheet_tag }}
+{{ 'wave-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-product.js' | asset_url }}" type="module"></script>
 
-  <div class="product-form">
-    {% form 'product', product %}
-      {% assign current_variant = product.selected_or_first_available_variant %}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign rule = variant.quantity_rule
+  assign back_url = section.settings.back_link | default: routes.all_products_collection_url
 
-      <select name="id">
-        {% for variant in product.variants %}
-          <option
-            value="{{ variant.id }}"
-            {% if variant == current_variant %}
-              selected="selected"
+  # Ficha del producto que se está viendo
+  assign card = blank
+  assign card_attributes = blank
+  for block in section.blocks
+    if block.settings.product.id == product.id
+      assign card = block.settings
+      assign card_attributes = block.shopify_attributes
+      break
+    endif
+  endfor
+
+  assign badge = card.badge | default: product.metafields.custom.badge.value
+  assign default_eyebrow = product.type | append: ' / ' | append: product.vendor
+  if product.type == blank
+    assign default_eyebrow = product.vendor
+  endif
+  assign eyebrow = card.eyebrow | default: default_eyebrow
+-%}
+
+{%- capture specs -%}
+  {%- for i in (1..6) -%}
+    {%- liquid
+      assign label_key = 'spec_label_' | append: i
+      assign value_key = 'spec_value_' | append: i
+    -%}
+    {%- if card[value_key] != blank -%}
+      <div>
+        <dt>{{ card[label_key] | escape }}</dt>
+        <dd>{{ card[value_key] | escape }}</dd>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div
+  class="wave-section wave-pdp"
+  style="
+    --wave-background: {{ section.settings.background_color }};
+    --wave-foreground: {{ section.settings.text_color }};
+    --wave-secondary: {{ section.settings.secondary_color }};
+    --wave-card: {{ section.settings.card_color }};
+    --wave-accent: {{ section.settings.accent_color }};
+    --wave-image-fit: {{ section.settings.image_fit }};
+  "
+>
+  <wave-product
+    class="wave-section__inner"
+    data-cart-add-url="{{ routes.cart_add_url }}"
+    data-cart-url="{{ routes.cart_url }}"
+    data-after-add="{{ section.settings.after_add }}"
+    data-error="{{ 'wave.product.error' | t }}"
+  >
+    {% if section.settings.back_label != blank %}
+      <a class="wave-pdp__back" href="{{ back_url }}">
+        <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-back.svg' | inline_asset_content }}</span>
+        <span>{{ section.settings.back_label | escape }}</span>
+      </a>
+    {% endif %}
+
+    <div class="wave-pdp__layout" {{ card_attributes }}>
+      <div class="wave-pdp__gallery">
+        <div class="wave-pdp__stage">
+          <div
+            class="wave-pdp__slides"
+            role="group"
+            aria-label="{{ 'wave.product.gallery' | t: title: product.title | escape }}"
+            {% if product.media.size > 1 %}
+              tabindex="0"
             {% endif %}
           >
-            {{ variant.title }} - {{ variant.price | money }}
-          </option>
-        {% endfor %}
-      </select>
+            {% for media in product.media %}
+              <div class="wave-pdp__slide" data-media-id="{{ media.id }}">
+                {%- if media.media_type == 'image' -%}
+                  {%- liquid
+                    assign alt = media.alt | default: product.title
+                    assign loading = 'lazy'
+                    assign fetchpriority = 'auto'
+                    if forloop.first
+                      assign loading = 'eager'
+                      assign fetchpriority = 'high'
+                    endif
+                  -%}
+                  {{
+                    media
+                    | image_url: width: 1600
+                    | image_tag:
+                      widths: '400, 600, 800, 1100, 1600',
+                      sizes: '(max-width: 767px) 90vw, (max-width: 1439px) 44vw, 624px',
+                      loading: loading,
+                      fetchpriority: fetchpriority,
+                      alt: alt
+                  }}
+                {%- else -%}
+                  {{ media | media_tag }}
+                {%- endif -%}
+              </div>
+            {% else %}
+              <div class="wave-pdp__slide">{{ 'product-1' | placeholder_svg_tag }}</div>
+            {% endfor %}
+          </div>
+          {% if badge != blank %}
+            <p class="wave-label wave-pdp__badge wave-mono">{{ badge | escape }}</p>
+          {% endif %}
+        </div>
 
-      <input type="text" name="quantity" min="1" value="1">
+        {% if product.media.size > 1 %}
+          <ul class="wave-pdp__thumbs" role="list">
+            {% for media in product.media %}
+              <li>
+                <button
+                  type="button"
+                  data-thumb="{{ media.id }}"
+                  aria-label="{{ 'wave.product.show_image' | t: number: forloop.index }}"
+                  {% if forloop.first %}
+                    aria-current="true"
+                  {% endif %}
+                >
+                  {{ media.preview_image | image_url: width: 160, height: 160, crop: 'center' | image_tag: alt: '', loading: 'lazy' }}
+                </button>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
 
-      <input type="submit" value="Add to cart">
-      {{ form | payment_button }}
-    {% endform %}
-  </div>
+      <div class="wave-pdp__info">
+        {% if eyebrow != blank %}
+          <p class="wave-mono">{{ eyebrow | escape }}</p>
+        {% endif %}
+
+        <h1 class="wave-pdp__title">{{ product.title | escape }}</h1>
+
+        <p class="wave-pdp__price" data-price aria-live="polite">
+          {%- render 'wave-price', variant: variant -%}
+        </p>
+
+        {% if card.description != blank %}
+          <div class="wave-pdp__description">{{ card.description | escape | newline_to_br }}</div>
+        {% elsif product.description != blank %}
+          <div class="wave-pdp__description">{{ product.description }}</div>
+        {% endif %}
+
+        {% if card.color_name != blank %}
+          <p class="wave-pdp__color">
+            <span style="background-color: {{ card.color_value }};" aria-hidden="true"></span>
+            {{ card.color_name | escape }}
+          </p>
+        {% endif %}
+
+        {% form 'product', product, class: 'wave-pdp__form' %}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+
+          {% unless product.has_only_default_variant %}
+            {% for option in product.options_with_values %}
+              <fieldset class="wave-pdp__option" data-option>
+                <legend>{{ option.name | escape }}</legend>
+                {% for value in option.values %}
+                  <label>
+                    <input
+                      class="wave-visually-hidden"
+                      type="radio"
+                      name="option-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      {% if option.selected_value == value %}
+                        checked
+                      {% endif %}
+                    >
+                    <span>
+                      {%- if value.swatch.color -%}
+                        <i style="background-color: {{ value.swatch.color }};"></i>
+                      {%- endif -%}
+                      {{ value | escape }}
+                    </span>
+                  </label>
+                {% endfor %}
+              </fieldset>
+            {% endfor %}
+            <noscript>
+              <select name="id" aria-label="{{ product.title | escape }}">
+                {% for item in product.variants %}
+                  <option
+                    value="{{ item.id }}"
+                    {% if item == variant %}
+                      selected
+                    {% endif %}
+                    {% unless item.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {{ item.title | escape }}
+                  </option>
+                {% endfor %}
+              </select>
+            </noscript>
+          {% endunless %}
+
+          <div class="wave-pdp__buy">
+            {% if section.settings.show_quantity %}
+              <div class="wave-pdp__quantity">
+                <button type="button" data-step="-1" aria-label="{{ 'wave.product.decrease' | t }}">
+                  <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-minus.svg' | inline_asset_content }}</span>
+                </button>
+                <input
+                  type="number"
+                  name="quantity"
+                  value="{{ rule.min | default: 1 }}"
+                  min="{{ rule.min | default: 1 }}"
+                  step="{{ rule.increment | default: 1 }}"
+                  {% if rule.max %}
+                    max="{{ rule.max }}"
+                  {% endif %}
+                  inputmode="numeric"
+                  aria-label="{{ 'wave.product.quantity' | t }}"
+                >
+                <button type="button" data-step="1" aria-label="{{ 'wave.product.increase' | t }}">
+                  <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-plus.svg' | inline_asset_content }}</span>
+                </button>
+              </div>
+            {% endif %}
+
+            <button
+              class="wave-pdp__add"
+              type="submit"
+              data-add
+              {% unless variant.available %}
+                disabled
+              {% endunless %}
+            >
+              <span
+                data-add-label
+                data-available="{{ section.settings.add_label | escape }}"
+                data-sold-out="{{ section.settings.sold_out_label | escape }}"
+              >
+                {%- if variant.available -%}
+                  {{ section.settings.add_label | escape }}
+                {%- else -%}
+                  {{ section.settings.sold_out_label | escape }}
+                {%- endif -%}
+              </span>
+              <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-bag-small.svg' | inline_asset_content }}</span>
+            </button>
+          </div>
+
+          {% if section.settings.show_payment_button %}
+            <div class="wave-pdp__payment">{{ form | payment_button }}</div>
+          {% endif %}
+
+          <div class="wave-pdp__status" role="status">
+            <p data-added hidden>
+              {{ section.settings.added_message | escape }}
+              {% if section.settings.cart_link_label != blank %}
+                <a href="{{ routes.cart_url }}">{{ section.settings.cart_link_label | escape }}</a>
+              {% endif %}
+            </p>
+            <p data-failed hidden></p>
+          </div>
+        {% endform %}
+
+        {% if specs != blank %}
+          <details
+            class="wave-pdp__specs"
+            {% if section.settings.specs_open %}
+              open
+            {% endif %}
+          >
+            <summary>{{ section.settings.specs_heading | escape }}</summary>
+            <dl>
+              {{ specs }}
+            </dl>
+          </details>
+        {% endif %}
+      </div>
+    </div>
+
+    {% unless product.has_only_default_variant %}
+      <script type="application/json" data-variants>
+        [
+          {%- for item in product.variants -%}
+            {%- capture price_html -%}{%- render 'wave-price', variant: item -%}{%- endcapture -%}
+            {
+              "id": {{ item.id }},
+              "options": {{ item.options | json }},
+              "available": {{ item.available }},
+              "media": {{ item.featured_media.id | json }},
+              "price": {{ price_html | json }},
+              "min": {{ item.quantity_rule.min | default: 1 }},
+              "max": {{ item.quantity_rule.max | json }},
+              "step": {{ item.quantity_rule.increment | default: 1 }}
+            }
+            {%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      </script>
+    {% endunless %}
+  </wave-product>
 </div>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
 
 {% schema %}
 {
-  "name": "t:general.product",
+  "name": "Wave producto",
   "tag": "section",
-  "settings": []
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Volver"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Texto del enlace",
+      "default": "Volver al catálogo",
+      "info": "Vacío: oculta el enlace."
+    },
+    {
+      "type": "url",
+      "id": "back_link",
+      "label": "Destino",
+      "info": "Vacío: lleva al catálogo completo."
+    },
+    {
+      "type": "header",
+      "content": "Fotos"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Encuadre",
+      "default": "cover",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Llenar el recuadro"
+        },
+        {
+          "value": "contain",
+          "label": "Mostrar la foto completa"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Compra"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Texto del botón",
+      "default": "Añadir a la bolsa"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Texto sin existencias",
+      "default": "Agotado"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Mostrar selector de cantidad",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_button",
+      "label": "Mostrar botón de pago rápido",
+      "default": false,
+      "info": "Shop Pay, PayPal y otros métodos activos."
+    },
+    {
+      "type": "select",
+      "id": "after_add",
+      "label": "Al añadir",
+      "default": "stay",
+      "options": [
+        {
+          "value": "stay",
+          "label": "Seguir en la página"
+        },
+        {
+          "value": "cart",
+          "label": "Ir a la bolsa"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "added_message",
+      "label": "Mensaje de confirmación",
+      "default": "Añadido a la bolsa."
+    },
+    {
+      "type": "text",
+      "id": "cart_link_label",
+      "label": "Enlace a la bolsa",
+      "default": "Ver bolsa"
+    },
+    {
+      "type": "header",
+      "content": "Especificaciones"
+    },
+    {
+      "type": "text",
+      "id": "specs_heading",
+      "label": "Título",
+      "default": "Especificaciones"
+    },
+    {
+      "type": "checkbox",
+      "id": "specs_open",
+      "label": "Mostrar desplegadas",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo",
+      "default": "#F6F4ED"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto",
+      "default": "#101010"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Texto secundario",
+      "default": "#57564E"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Fondo de las fotos",
+      "default": "#EAE6DC"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Botón y etiqueta",
+      "default": "#D5FA43"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "details",
+      "name": "Ficha de producto",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Producto",
+          "info": "La ficha solo se muestra en la página de este producto."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Etiqueta",
+          "info": "Vacío: usa el metacampo custom.badge, si existe."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Antetítulo",
+          "info": "Vacío: usa el tipo y el proveedor del producto."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción",
+          "info": "Vacío: usa la descripción del producto en Shopify."
+        },
+        {
+          "type": "header",
+          "content": "Color"
+        },
+        {
+          "type": "text",
+          "id": "color_name",
+          "label": "Nombre del color",
+          "info": "Vacío: no se muestra. Si se puede elegir color, usa variantes."
+        },
+        {
+          "type": "color",
+          "id": "color_value",
+          "label": "Muestra",
+          "default": "#101010"
+        },
+        {
+          "type": "header",
+          "content": "Especificaciones"
+        },
+        {
+          "type": "text",
+          "id": "spec_label_1",
+          "label": "Especificación 1: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_1",
+          "label": "Especificación 1: valor",
+          "info": "Vacío: no se muestra."
+        },
+        {
+          "type": "text",
+          "id": "spec_label_2",
+          "label": "Especificación 2: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_2",
+          "label": "Especificación 2: valor"
+        },
+        {
+          "type": "text",
+          "id": "spec_label_3",
+          "label": "Especificación 3: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_3",
+          "label": "Especificación 3: valor"
+        },
+        {
+          "type": "text",
+          "id": "spec_label_4",
+          "label": "Especificación 4: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_4",
+          "label": "Especificación 4: valor"
+        },
+        {
+          "type": "text",
+          "id": "spec_label_5",
+          "label": "Especificación 5: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_5",
+          "label": "Especificación 5: valor"
+        },
+        {
+          "type": "text",
+          "id": "spec_label_6",
+          "label": "Especificación 6: nombre"
+        },
+        {
+          "type": "text",
+          "id": "spec_value_6",
+          "label": "Especificación 6: valor"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

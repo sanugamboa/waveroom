@@ -78,7 +78,13 @@
       "from_price_html": "From {{ price }}",
       "regular_price": "Regular price",
       "sale_price": "Sale price",
-      "sold_out": "Sold out"
+      "sold_out": "Sold out",
+      "quantity": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity",
+      "gallery": "Images of {{ title }}",
+      "show_image": "Show image {{ number }}",
+      "error": "The product could not be added. Please try again."
     }
   }
 }

@@ -1,0 +1,15 @@
+{% doc %}
+  Precio de una variante, con el precio anterior tachado si está rebajada.
+
+  @param {variant} variant - Variante del producto
+
+  @example
+  {% render 'wave-price', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{%- if variant.compare_at_price > variant.price -%}
+  <span class="wave-visually-hidden">{{ 'wave.product.regular_price' | t }}</span>
+  <s>{{ variant.compare_at_price | money_without_trailing_zeros }}</s>
+  <span class="wave-visually-hidden">{{ 'wave.product.sale_price' | t }}</span>
+{%- endif -%}
+{{- variant.price | money_without_trailing_zeros -}}

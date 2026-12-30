@@ -2,7 +2,68 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "blocks": {
+        "wave_01": {
+          "type": "details",
+          "settings": {
+            "product": "audifonos",
+            "badge": "Insignia",
+            "eyebrow": "Audífonos / WAVEROOM",
+            "description": "Escucha cada capa de tu música. Wave 01 combina cancelación activa de ruido, un perfil equilibrado y almohadillas suaves para sesiones largas.",
+            "color_name": "Negro mate",
+            "color_value": "#101010",
+            "spec_label_1": "Autonomía",
+            "spec_value_1": "Hasta 40 h",
+            "spec_label_2": "Conectividad",
+            "spec_value_2": "Bluetooth 5.3",
+            "spec_label_3": "Sonido",
+            "spec_value_3": "Drivers de 40 mm",
+            "spec_label_4": "Ruido",
+            "spec_value_4": "Cancelación activa"
+          }
+        },
+        "pulse_02": {
+          "type": "details",
+          "settings": {
+            "product": "pulse-02",
+            "badge": "Portátil",
+            "eyebrow": "Altavoces / WAVEROOM",
+            "description": "Altavoz portátil con sonido de 360°"
+          }
+        },
+        "echo_buds": {
+          "type": "details",
+          "settings": {
+            "product": "echo-buds",
+            "badge": "True wireless",
+            "eyebrow": "Earbuds / WAVEROOM",
+            "description": "Earbuds inalámbricos con estuche de carga"
+          }
+        }
+      },
+      "block_order": [
+        "wave_01",
+        "pulse_02",
+        "echo_buds"
+      ],
+      "settings": {
+        "back_label": "Volver al catálogo",
+        "image_fit": "cover",
+        "add_label": "Añadir a la bolsa",
+        "sold_out_label": "Agotado",
+        "show_quantity": true,
+        "show_payment_button": false,
+        "after_add": "stay",
+        "added_message": "Añadido a la bolsa.",
+        "cart_link_label": "Ver bolsa",
+        "specs_heading": "Especificaciones",
+        "specs_open": true,
+        "background_color": "#F6F4ED",
+        "text_color": "#101010",
+        "secondary_color": "#57564E",
+        "card_color": "#EAE6DC",
+        "accent_color": "#D5FA43"
+      }
     }
   },
   "order": [
