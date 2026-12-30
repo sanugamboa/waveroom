@@ -78,7 +78,7 @@ body {
   color: var(--color-foreground);
 }
 
-/** Block container layout utilities */
+/** Page container layout utilities */
 
 /**
  * Setup a grid that enables both full-width and constrained layouts
@@ -91,7 +91,7 @@ body {
  * When a child element is given the `full-width` class, it will span
  * the entire viewport.
  */
-.block-container {
+.page-container {
   --content-width: min(
     calc(var(--page-width) - var(--page-margin) * 2),
     calc(100% - var(--page-margin) * 2)
@@ -105,14 +105,15 @@ body {
   display: grid;
   text-align: var(--text-align, left);
   width: 100%;
+  padding-block: 2rem;
 }
 
 /* Child elements, by default, are constrained to the central column of the grid. */
-.block-container > * {
+.page-container > * {
   grid-column: 2;
 }
 
 /* Child elements that use the full-width utility class span the entire viewport. */
-.block-container > .full-width {
+.page-container > .full-width {
   grid-column: 1 / -1;
 }

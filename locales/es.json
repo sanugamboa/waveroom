@@ -37,25 +37,6 @@
     "expires_on": "Caduca el {{ expires_on }}",
     "use_at_checkout": "Usa esta tarjeta de regalo al pagar"
   },
-  "hello_world": {
-    "title": "¡Hola, mundo!",
-    "intro": "Skeleton es un tema de Shopify mínimo y cuidadosamente estructurado para empezar rápido. Está diseñado pensando en la modularidad, el mantenimiento y las buenas prácticas de Shopify.",
-    "description": "Los temas dan forma a la experiencia de la tienda online para comerciantes y clientes. Crea temas rápidos y flexibles a escala con Liquid, el lenguaje de plantillas de Shopify, junto con HTML, CSS, JavaScript y JSON.",
-    "key_concepts_title": "Conceptos clave",
-    "key_concepts_body": "Los temas de Shopify son un paquete de plantillas, bloques y recursos. Usa estas piezas para crear temas modulares y personalizables.",
-    "key_concepts_link": "Más información sobre los conceptos clave",
-    "liquid_title": "Liquid",
-    "liquid_body": "Liquid es la base de los temas de Shopify y sirve para cargar contenido dinámico en la tienda. Amplía los objetos de Liquid para guardar y mostrar datos propios con metacampos.",
-    "liquid_link": "Ver la referencia de Liquid",
-    "best_practices_title": "Buenas prácticas",
-    "best_practices_body": "Shopify ha definido un conjunto de buenas prácticas que puedes consultar al desarrollar tu tema y configurar tus herramientas y procesos.",
-    "best_practices_link": "Seguir las buenas prácticas",
-    "liquid_tips_title": "Consejos de Liquid",
-    "liquid_tips_refresh": "Mostrar otro consejo",
-    "liquid_tips_1": "Usa el control de espacios con {%- -%} para mantener limpio el marcado",
-    "liquid_tips_2": "Usa la etiqueta render en lugar de include para que cada snippet tenga su propio ámbito",
-    "liquid_tips_3": "Asigna las consultas costosas a una variable y reutilízala en la plantilla"
-  },
   "password": {
     "title": "Esta tienda es privada",
     "password": "Contraseña",

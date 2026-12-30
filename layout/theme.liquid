@@ -28,16 +28,14 @@
   </head>
 
   <body>
-    {% block 'container', tag: 'div' %}
-      {% block 'header' -%}{%- endblock %}
-    {% endblock %}
+    <a class="wave-skip-link" href="#main">{{ 'wave.skip_to_content' | t }}</a>
 
-    <main>
+    {% sections 'wave-header-group' %}
+
+    <main id="main">
       {{ content_for_layout }}
     </main>
 
-    {% block 'container', tag: 'div' %}
-      {% block 'footer' -%}{%- endblock %}
-    {% endblock %}
+    {% sections 'wave-footer-group' %}
   </body>
 </html>
