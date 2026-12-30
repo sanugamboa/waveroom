@@ -1,0 +1,328 @@
+{% doc %}
+  Landing de producto. Los metacampos de página waveroom tienen prioridad.
+  @param {string} [content] - Contenido adicional tras el cierre.
+{% enddoc %}
+{% liquid
+  assign fields = page.metafields.waveroom
+  assign featured_product = fields.product.value | default: block.settings.product | default: all_products['audifonos']
+  assign featured_url = featured_product.url | default: routes.all_products_collection_url
+  assign image = fields.image.value | default: block.settings.image
+  assign image_mobile = fields.image_mobile.value | default: block.settings.image_mobile
+  assign image_alt = fields.image_alt.value | default: block.settings.image_alt
+  assign eyebrow = fields.eyebrow.value | default: block.settings.eyebrow
+  assign heading = fields.heading.value | default: block.settings.heading
+  assign heading_accent = fields.heading_accent.value | default: block.settings.heading_accent
+  assign text = fields.text.value | default: block.settings.text
+  assign button_label = fields.button_label.value | default: block.settings.button_label
+  assign counter = fields.counter.value | default: block.settings.counter
+  assign featured_label = fields.featured_label.value | default: block.settings.featured_label
+  assign featured_title = fields.featured_title.value | default: block.settings.featured_title
+  assign kicker = fields.kicker.value | default: block.settings.kicker
+  assign headline = fields.headline.value | default: block.settings.headline
+  assign cta = fields.cta.value | default: block.settings.cta
+  assign action = fields.action.value | default: block.settings.action
+  assign featured_title = featured_product.title | default: featured_title
+  assign image_alt = image_alt | default: image.alt | default: featured_title
+%}
+<div class="full-width wave-section wave-landing" style="--landing-accent: {{ block.settings.accent }};" {{ block.shopify_attributes }}>
+<div class="wave-hero">
+  <picture class="wave-hero__media">
+    {%- if image_mobile != blank -%}
+      <source
+        media="(max-width: 767px)"
+        srcset="{{ image_mobile | image_url: width: 750 }} 750w, {{ image_mobile | image_url: width: 1100 }} 1100w"
+        sizes="100vw"
+      >
+    {%- endif -%}
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 2400
+        | image_tag:
+          class: 'wave-hero__image',
+          widths: '750, 1100, 1500, 1920, 2400',
+          sizes: '(max-width: 767px) 100vw, 86vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: image_alt
+      }}
+    {%- else -%}
+      {%- comment -%} Foto del diseño, mientras no se elija otra en el editor {%- endcomment -%}
+      <img
+        class="wave-hero__image"
+        src="{{ 'wave-landing.png' | asset_url }}"
+        alt="{{ image_alt | escape }}"
+        width="1536"
+        height="864"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {%- endif -%}
+  </picture>
+
+  <div class="wave-hero__inner">
+    <div class="wave-hero__content">
+      {% if eyebrow != blank %}
+        <p class="wave-hero__eyebrow">{{ eyebrow | escape }}</p>
+      {% endif %}
+
+      {% if heading != blank or heading_accent != blank %}
+        <h1 class="wave-hero__title">
+          {% if heading != blank %}
+            <span>{{ heading | escape }}</span>
+          {% endif %}
+          {% if heading_accent != blank %}
+            <span class="wave-hero__title-accent">{{ heading_accent | escape }}</span>
+          {% endif %}
+        </h1>
+      {% endif %}
+
+      {% if text != blank %}
+        <p class="wave-hero__text">{{ text | escape | newline_to_br }}</p>
+      {% endif %}
+
+      {% if button_label != blank %}
+        <a class="wave-hero__button" href="{{ featured_url | escape }}">
+          {{ button_label | escape }}
+          <span aria-hidden="true">{{ 'wave-landing-next.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="wave-hero__bar">
+      {% if counter != blank %}
+        <p class="wave-hero__counter">{{ counter | escape }}</p>
+      {% endif %}
+
+      {% if featured_title != blank %}
+        <a class="wave-hero__featured" href="{{ featured_url | escape }}">
+          <span class="wave-hero__featured-copy">
+            <span class="wave-hero__featured-label">{{ featured_label | escape }}</span>
+            <span class="wave-hero__featured-title">{{ featured_title | escape }}</span>
+          </span>
+          <span aria-hidden="true">{{ 'wave-landing-open.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+  <div class="wave-section__inner">
+    {% render 'wave-section-head', eyebrow: kicker, heading: headline %}
+    <ul class="wave-grid" role="list">
+      {% for i in (1..3) %}
+        {% liquid
+          assign value_key = 'value_' | append: i
+          assign title_key = 'title_' | append: i
+          assign detail_key = 'detail_' | append: i
+          assign metric = fields[value_key].value | default: block.settings[value_key]
+          assign caption = fields[title_key].value | default: block.settings[title_key]
+          assign detail = fields[detail_key].value | default: block.settings[detail_key]
+        %}
+        {% if metric != blank or caption != blank or detail != blank %}
+          <li>
+            {% if metric != blank %}<strong>{{ metric | escape }}</strong>{% endif %}
+            {% if caption != blank %}<h3>{{ caption | escape }}</h3>{% endif %}
+            {% if detail != blank %}<p>{{ detail | escape }}</p>{% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% if cta != blank or action != blank %}
+    <div class="wave-landing__end">
+      <div class="wave-section__inner">
+        {% if cta != blank %}<h2>{{ cta | escape }}</h2>{% endif %}
+        {% if action != blank %}
+          <a class="wave-hero__button" href="{{ featured_url | escape }}">
+            {{ action | escape }}
+            <span aria-hidden="true">{{ 'wave-landing-action.svg' | inline_asset_content }}</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+  {{ content }}
+</div>
+{% schema %}
+{
+  "name": "Wave landing",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Producto destacado"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen principal"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagen móvil"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Texto alternativo"
+    },
+    {
+      "type": "header",
+      "content": "Presentación"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Antetítulo",
+      "default": "Serie 01 / Audífonos"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Silencio."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Título destacado",
+      "default": "Y luego, todo."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Descripción",
+      "default": "Aísla el ruido con Wave 01 y vuelve a escuchar todos los detalles de tu música."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Botón principal",
+      "default": "Conocer Wave 01"
+    },
+    {
+      "type": "text",
+      "id": "counter",
+      "label": "Numeración",
+      "default": "01 / 03"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Etiqueta",
+      "default": "01 / Destacado"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Nombre sin producto seleccionado",
+      "default": "Wave 01"
+    },
+    {
+      "type": "header",
+      "content": "Características"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Antetítulo de características",
+      "default": "02 / Ingeniería Wave 01"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Título de características",
+      "default": "Tu música, sin distracciones."
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta 1"
+    },
+    {
+      "type": "text",
+      "id": "value_1",
+      "label": "Dato destacado",
+      "default": "40 h"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Título",
+      "default": "De autonomía"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_1",
+      "label": "Explicación",
+      "default": "Más tiempo para escuchar, menos tiempo junto al cargador."
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta 2"
+    },
+    {
+      "type": "text",
+      "id": "value_2",
+      "label": "Dato destacado",
+      "default": "ANC"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Título",
+      "default": "Cancelación activa"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_2",
+      "label": "Explicación",
+      "default": "Reduce el ruido exterior cuando quieras concentrarte en tu música."
+    },
+    {
+      "type": "header",
+      "content": "Tarjeta 3"
+    },
+    {
+      "type": "text",
+      "id": "value_3",
+      "label": "Dato destacado",
+      "default": "40 mm"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Título",
+      "default": "Drivers dinámicos"
+    },
+    {
+      "type": "textarea",
+      "id": "detail_3",
+      "label": "Explicación",
+      "default": "Graves definidos, voces claras y espacio para cada instrumento."
+    },
+    {
+      "type": "header",
+      "content": "Cierre"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Título final",
+      "default": "Descubre Wave 01."
+    },
+    {
+      "type": "text",
+      "id": "action",
+      "label": "Texto del botón",
+      "default": "Ver producto"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Color de acento",
+      "default": "#d5fa43"
+    }
+  ]
+}
+{% endschema %}

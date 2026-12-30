@@ -37,43 +37,9 @@
           endif
         -%}
         <li {{ block.shopify_attributes }}>
-          <a class="wave-product" href="{{ url }}">
-            <span class="wave-product__media">
-              {% render 'wave-card-image', image: image, alt: '', index: forloop.index %}
-              {% if block.settings.badge != blank %}
-                <span class="wave-label wave-label--badge wave-mono">{{ block.settings.badge | escape }}</span>
-              {% endif %}
-              <span class="wave-round wave-icon" aria-hidden="true">
-                {{- 'wave-icon-arrow-card.svg' | inline_asset_content -}}
-              </span>
-            </span>
-            <div class="wave-product__row">
-              <h3 class="wave-product__title">{{ title | escape }}</h3>
-              <span class="wave-product__price">
-                {%- if product != blank -%}
-                  {%- assign price = product.price | money_without_trailing_zeros -%}
-                  {%- if product.price_varies -%}
-                    {{ 'wave.product.from_price_html' | t: price: price }}
-                  {%- else -%}
-                    {%- if product.compare_at_price > product.price -%}
-                      <span class="wave-visually-hidden">{{ 'wave.product.regular_price' | t }}</span>
-                      <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
-                      <span class="wave-visually-hidden">{{ 'wave.product.sale_price' | t }}</span>
-                    {%- endif -%}
-                    {{ price }}
-                  {%- endif -%}
-                  {%- unless product.available -%}
-                    <span class="wave-product__sold-out">{{ 'wave.product.sold_out' | t }}</span>
-                  {%- endunless -%}
-                {%- else -%}
-                  {{ block.settings.price | escape }}
-                {%- endif -%}
-              </span>
-            </div>
-            {% if description != blank %}
-              <span class="wave-product__description">{{ description | escape }}</span>
-            {% endif %}
-          </a>
+          {% render 'wave-product-card', product: product, title: title, url: url,
+            image: image, index: forloop.index, badge: block.settings.badge,
+            description: description, fallback_price: block.settings.price %}
         </li>
       {% endfor %}
     </ul>

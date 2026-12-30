@@ -69,6 +69,16 @@
     "results_for_html": "{{ count }} resultados para {{ terms }}"
   },
   "wave": {
+    "catalog": {
+      "categories": "Categorías",
+      "all": "Todos",
+      "sort": "Ordenar",
+      "empty": "No hay productos en esta colección.",
+      "count": {
+        "one": "{{ count }} producto",
+        "other": "{{ count }} productos"
+      }
+    },
     "skip_to_content": "Ir al contenido",
     "home_link": "{{ name }}, inicio",
     "header": {

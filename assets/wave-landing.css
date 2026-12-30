@@ -1,0 +1,73 @@
+.wave-landing {
+  --wave-background: #f6f4ed;
+  --wave-foreground: #101010;
+  --wave-hero-background: var(--wave-foreground);
+  --wave-hero-foreground: var(--wave-background);
+  --wave-hero-secondary: #d2d0c8;
+  --wave-hero-accent: var(--landing-accent);
+  --wave-hero-title-scale: 1;
+  --wave-hero-text-size: 1rem;
+  --wave-hero-image-x: 50%;
+  --wave-hero-image-x-mobile: 76%;
+  --wave-hero-overlay: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wave-landing .wave-hero__button {
+  color: var(--wave-foreground);
+}
+
+.wave-landing > .wave-section__inner {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.wave-landing .wave-grid {
+  gap: 0.75rem;
+}
+
+.wave-landing li {
+  border: 1px solid #c9c7bf;
+  padding: 1.5rem;
+}
+
+.wave-landing strong,
+.wave-landing__end h2 {
+  display: block;
+  font: 700 clamp(2.25rem, 3.75vw, 3rem)/0.98 'Space Grotesk', sans-serif;
+  letter-spacing: -0.065em;
+}
+
+.wave-landing h3 {
+  margin-top: 1.5rem;
+  font: 800 1rem/1.5 'Manrope', sans-serif;
+}
+
+.wave-landing li p {
+  margin-top: 0.5rem;
+  color: #57564e;
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.wave-landing__end {
+  background: var(--landing-accent);
+}
+
+.wave-landing__end .wave-section__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+}
+
+.wave-landing__end .wave-hero__button {
+  background: var(--wave-foreground);
+  color: var(--wave-background);
+}
+
+.wave-landing__end .wave-hero__button:hover {
+  background: #333;
+}

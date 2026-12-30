@@ -1,0 +1,104 @@
+.wave-catalog {
+  --wave-background: #f6f4ed;
+  --wave-foreground: #101010;
+  --wave-secondary: #57564e;
+  --wave-label: #f6f4ed;
+  --wave-card: #ebe7db;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wave-catalog__hero {
+  background: var(--wave-foreground);
+  color: var(--wave-background);
+}
+
+.wave-catalog__hero .wave-section__inner {
+  padding-block: clamp(2.75rem, 5.625vw, 4.5rem);
+}
+
+.wave-catalog__hero :is(.wave-mono, span) {
+  color: #d5fa43;
+}
+
+.wave-catalog__hero h1 {
+  margin-block: 1rem;
+  font: 700 clamp(3rem, 9vw, 8.1rem)/0.98 'Space Grotesk', sans-serif;
+  letter-spacing: -0.065em;
+}
+
+.wave-catalog__intro {
+  max-width: 28rem;
+  color: #d2d0c8;
+  font: 400 1rem/1.625 'Manrope', sans-serif;
+  text-wrap: wrap;
+}
+
+.wave-catalog > .wave-section__inner {
+  padding-block: 2.75rem;
+}
+
+.wave-catalog__toolbar,
+.wave-catalog__toolbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wave-catalog__toolbar {
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #cccac2;
+}
+
+.wave-catalog__toolbar :is(a, select, button),
+.wave-catalog__count {
+  font: 700 0.875rem/1.25rem 'Manrope', sans-serif;
+}
+
+.wave-catalog__toolbar :is(a, select, button) {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid currentcolor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0.6875rem 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.wave-catalog__toolbar select {
+  width: 12rem;
+  max-width: 100%;
+  border-color: #aaa9a4;
+}
+
+.wave-sort-enabled .wave-catalog__toolbar button {
+  display: none;
+}
+
+.wave-catalog__toolbar a:is([aria-current], :hover) {
+  color: var(--wave-background);
+  background: var(--wave-foreground);
+  border-color: var(--wave-foreground);
+}
+
+.wave-catalog__count {
+  margin-block: 1.75rem;
+  color: var(--wave-secondary);
+}
+
+.wave-catalog__pages {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.wave-catalog__pages span {
+  padding: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .wave-catalog__hero h1 { font-size: 15vw; }
+  .wave-catalog__toolbar a { padding-inline: 0.625rem; }
+}

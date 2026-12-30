@@ -1,0 +1,92 @@
+{% doc %}
+  Catálogo de la colección actual.
+  @param {string} [content] - Contenido opcional después del catálogo.
+{% enddoc %}
+{% liquid
+  assign config = block.settings
+  assign heading = config.heading | default: collection.title
+  assign tags = config.categories | split: ','
+  assign sort = collection.sort_by | default: collection.default_sort_by
+  assign base_url = collection.url | default: routes.all_products_collection_url
+%}
+<div class="full-width wave-section wave-catalog" {{ block.shopify_attributes }}>
+  <div class="wave-catalog__hero">
+    <div class="wave-section__inner">
+      {% if config.eyebrow != blank %}
+        <p class="wave-mono">{{ config.eyebrow | escape }}</p>
+      {% endif %}
+      <h1>{{ heading | escape }}<span>.</span></h1>
+      {% if config.description != blank %}
+        <p class="wave-catalog__intro">{{ config.description | escape }}</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="wave-section__inner">
+    <div class="wave-catalog__toolbar">
+      <nav aria-label="{{ 'wave.catalog.categories' | t }}">
+        <a href="{{ base_url | escape }}?sort_by={{ sort | url_encode }}" {% if current_tags == blank %}aria-current="page"{% endif %}>
+          {{ 'wave.catalog.all' | t }}
+        </a>
+        {% for item in tags %}
+          {% assign tag = item | strip %}
+          {% if tag != blank and collection.all_tags contains tag %}
+            <a href="{{ base_url | escape }}/{{ tag | handleize }}?sort_by={{ sort | url_encode }}" {% if current_tags contains tag %}aria-current="page"{% endif %}>
+              {{ tag | escape }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+      {% if config.show_sort %}
+        <form method="get" action="{{ request.path | escape }}">
+          <select name="sort_by" aria-label="{{ 'wave.catalog.sort' | t }}">
+            {% for option in collection.sort_options %}
+              <option value="{{ option.value | escape }}" {% if option.value == sort %}selected{% endif %}>{{ option.name | escape }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">{{ 'wave.catalog.sort' | t }}</button>
+        </form>
+      {% endif %}
+    </div>
+    {% paginate collection.products by 24 %}
+      <p class="wave-catalog__count">{{ 'wave.catalog.count' | t: count: paginate.items }}</p>
+      <ul class="wave-grid wave-grid--products" role="list">
+        {% for product in collection.products %}
+          {% liquid
+            assign description = blank
+            if config.show_description
+              assign description = product.description | strip_html | truncate: 60
+            endif
+            assign badge = blank
+            if config.show_badge
+              assign badge = product.metafields.custom.badge.value
+            endif
+          %}
+          <li>
+            {% render 'wave-product-card', product: product, title: product.title, url: product.url,
+              image: product.featured_image, index: forloop.index, badge: badge, description: description %}
+          </li>
+        {% else %}
+          <li>{{ 'wave.catalog.empty' | t }}</li>
+        {% endfor %}
+      </ul>
+      {% if paginate.pages > 1 %}
+        <div class="wave-catalog__pages">{{ paginate | default_pagination }}</div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+  {{ content }}
+</div>
+{% schema %}
+{
+  "name": "Wave catálogo",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "01 / Colección Waveroom" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Catálogo", "info": "Sin punto final. Déjalo vacío para usar el nombre de la colección." },
+    { "type": "textarea", "id": "description", "label": "Descripción", "default": "Equipo de audio con carácter. Encuentra el formato que va contigo." },
+    { "type": "text", "id": "categories", "label": "Categorías", "default": "Audífonos, Altavoces, Earbuds", "info": "Etiquetas de producto separadas por comas. Solo se muestran las presentes en la colección." },
+    { "type": "checkbox", "id": "show_sort", "label": "Mostrar ordenación", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Mostrar descripción de producto", "default": true },
+    { "type": "checkbox", "id": "show_badge", "label": "Mostrar distintivo", "info": "Usa el metacampo de producto custom.badge de texto de una línea.", "default": true }
+  ]
+}
+{% endschema %}

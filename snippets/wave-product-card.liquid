@@ -1,0 +1,48 @@
+{% doc %}
+  Tarjeta compartida por portada y catálogo.
+  @param {product} [product] - Producto seleccionado.
+  @param {string} title - Nombre visible.
+  @param {string} url - Enlace de destino.
+  @param {image} [image] - Fotografía.
+  @param {number} index - Posición.
+  @param {string} [badge] - Distintivo.
+  @param {string} [description] - Resumen.
+  @param {string} [fallback_price] - Precio de muestra de portada.
+{% enddoc %}
+<a class="wave-product" href="{{ url }}">
+  <span class="wave-product__media">
+    {% render 'wave-card-image', image: image, alt: '', index: index %}
+    {% if badge != blank %}
+      <span class="wave-label wave-label--badge wave-mono">{{ badge | escape }}</span>
+    {% endif %}
+    <span class="wave-round wave-icon" aria-hidden="true">
+      {{- 'wave-icon-arrow-card.svg' | inline_asset_content -}}
+    </span>
+  </span>
+  <div class="wave-product__row">
+    <h3 class="wave-product__title">{{ title | escape }}</h3>
+    <span class="wave-product__price">
+      {%- if product != blank -%}
+        {%- assign price = product.price | money_without_trailing_zeros -%}
+        {%- if product.price_varies -%}
+          {{ 'wave.product.from_price_html' | t: price: price }}
+        {%- else -%}
+          {%- if product.compare_at_price > product.price -%}
+            <span class="wave-visually-hidden">{{ 'wave.product.regular_price' | t }}</span>
+            <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+            <span class="wave-visually-hidden">{{ 'wave.product.sale_price' | t }}</span>
+          {%- endif -%}
+          {{ price }}
+        {%- endif -%}
+        {%- unless product.available -%}
+          <span class="wave-product__sold-out">{{ 'wave.product.sold_out' | t }}</span>
+        {%- endunless -%}
+      {%- else -%}
+        {{ fallback_price | escape }}
+      {%- endif -%}
+    </span>
+  </div>
+  {% if description != blank %}
+    <span class="wave-product__description">{{ description | escape }}</span>
+  {% endif %}
+</a>
