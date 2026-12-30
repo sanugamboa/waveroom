@@ -1,30 +1,29 @@
-{% doc %}
-  Landing de producto. Los metacampos de página waveroom tienen prioridad.
-  @param {string} [content] - Contenido adicional tras el cierre.
-{% enddoc %}
+{{ 'wave-hero.css' | asset_url | stylesheet_tag }}
+{{ 'wave-landing.css' | asset_url | stylesheet_tag }}
+
 {% liquid
   assign fields = page.metafields.waveroom
-  assign featured_product = fields.product.value | default: block.settings.product | default: all_products['audifonos']
+  assign featured_product = fields.product.value | default: section.settings.product | default: all_products['audifonos']
   assign featured_url = featured_product.url | default: routes.all_products_collection_url
-  assign image = fields.image.value | default: block.settings.image
-  assign image_mobile = fields.image_mobile.value | default: block.settings.image_mobile
-  assign image_alt = fields.image_alt.value | default: block.settings.image_alt
-  assign eyebrow = fields.eyebrow.value | default: block.settings.eyebrow
-  assign heading = fields.heading.value | default: block.settings.heading
-  assign heading_accent = fields.heading_accent.value | default: block.settings.heading_accent
-  assign text = fields.text.value | default: block.settings.text
-  assign button_label = fields.button_label.value | default: block.settings.button_label
-  assign counter = fields.counter.value | default: block.settings.counter
-  assign featured_label = fields.featured_label.value | default: block.settings.featured_label
-  assign featured_title = fields.featured_title.value | default: block.settings.featured_title
-  assign kicker = fields.kicker.value | default: block.settings.kicker
-  assign headline = fields.headline.value | default: block.settings.headline
-  assign cta = fields.cta.value | default: block.settings.cta
-  assign action = fields.action.value | default: block.settings.action
+  assign image = fields.image.value | default: section.settings.image
+  assign image_mobile = fields.image_mobile.value | default: section.settings.image_mobile
+  assign image_alt = fields.image_alt.value | default: section.settings.image_alt
+  assign eyebrow = fields.eyebrow.value | default: section.settings.eyebrow
+  assign heading = fields.heading.value | default: section.settings.heading
+  assign heading_accent = fields.heading_accent.value | default: section.settings.heading_accent
+  assign text = fields.text.value | default: section.settings.text
+  assign button_label = fields.button_label.value | default: section.settings.button_label
+  assign counter = fields.counter.value | default: section.settings.counter
+  assign featured_label = fields.featured_label.value | default: section.settings.featured_label
+  assign featured_title = fields.featured_title.value | default: section.settings.featured_title
+  assign kicker = fields.kicker.value | default: section.settings.kicker
+  assign headline = fields.headline.value | default: section.settings.headline
+  assign cta = fields.cta.value | default: section.settings.cta
+  assign action = fields.action.value | default: section.settings.action
   assign featured_title = featured_product.title | default: featured_title
   assign image_alt = image_alt | default: image.alt | default: featured_title
 %}
-<div class="full-width wave-section wave-landing" style="--landing-accent: {{ block.settings.accent }};" {{ block.shopify_attributes }}>
+<div class="full-width wave-section wave-landing" style="--landing-accent: {{ section.settings.accent }};">
 <div class="wave-hero">
   <picture class="wave-hero__media">
     {%- if image_mobile != blank -%}
@@ -114,9 +113,9 @@
           assign value_key = 'value_' | append: i
           assign title_key = 'title_' | append: i
           assign detail_key = 'detail_' | append: i
-          assign metric = fields[value_key].value | default: block.settings[value_key]
-          assign caption = fields[title_key].value | default: block.settings[title_key]
-          assign detail = fields[detail_key].value | default: block.settings[detail_key]
+          assign metric = fields[value_key].value | default: section.settings[value_key]
+          assign caption = fields[title_key].value | default: section.settings[title_key]
+          assign detail = fields[detail_key].value | default: section.settings[detail_key]
         %}
         {% if metric != blank or caption != blank or detail != blank %}
           <li>
@@ -141,7 +140,6 @@
       </div>
     </div>
   {% endif %}
-  {{ content }}
 </div>
 {% schema %}
 {

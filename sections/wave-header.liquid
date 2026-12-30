@@ -7,13 +7,34 @@
 
 {%- capture menu_links -%}
   {%- for link in menu.links -%}
+    {%- liquid
+      assign destination = link.url
+      assign current = link.current
+      case link.url
+        when '#catalogo', '/#catalogo'
+          assign destination = routes.all_products_collection_url
+          assign current = false
+          if request.path == destination
+            assign current = true
+          endif
+        when '#audifonos', '/#audifonos'
+          assign landing = pages['audifonos']
+          if landing != blank
+            assign destination = landing.url
+            assign current = false
+            if request.path == destination
+              assign current = true
+            endif
+          endif
+      endcase
+    -%}
     <li>
       <a
         class="wave-header__link"
-        href="{{ link.url }}"
-        {% if link.current %}
+        href="{{ destination | escape }}"
+        {% if current %}
           aria-current="page"
-        {% elsif link.active %}
+        {% elsif link.active and destination == link.url %}
           aria-current="true"
         {% endif %}
       >

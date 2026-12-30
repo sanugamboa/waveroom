@@ -1,15 +1,14 @@
-{% doc %}
-  Catálogo de la colección actual.
-  @param {string} [content] - Contenido opcional después del catálogo.
-{% enddoc %}
+{{ 'wave-catalog.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'wave-catalog.js' | asset_url }}" defer></script>
+
 {% liquid
-  assign config = block.settings
+  assign config = section.settings
   assign heading = config.heading | default: collection.title
   assign tags = config.categories | split: ','
   assign sort = collection.sort_by | default: collection.default_sort_by
   assign base_url = collection.url | default: routes.all_products_collection_url
 %}
-<div class="full-width wave-section wave-catalog" {{ block.shopify_attributes }}>
+<div class="full-width wave-section wave-catalog">
   <div class="wave-catalog__hero">
     <div class="wave-section__inner">
       {% if config.eyebrow != blank %}
@@ -74,7 +73,6 @@
       {% endif %}
     {% endpaginate %}
   </div>
-  {{ content }}
 </div>
 {% schema %}
 {

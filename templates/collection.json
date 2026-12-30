@@ -1,0 +1,20 @@
+{
+  "layout": "theme.wave",
+  "sections": {
+    "main": {
+      "type": "wave-catalog",
+      "settings": {
+        "eyebrow": "01 / Colección Waveroom",
+        "heading": "Catálogo",
+        "description": "Equipo de audio con carácter. Encuentra el formato que va contigo.",
+        "categories": "Audífonos, Altavoces, Earbuds",
+        "show_sort": true,
+        "show_description": true,
+        "show_badge": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

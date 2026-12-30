@@ -18,3 +18,9 @@ Los ajustes del editor son comunes a todas las páginas con esta plantilla. Para
 Para una segunda página, cambia al menos el producto, las imágenes, las especificaciones y los textos que mencionan Wave 01. Por ejemplo, usa `waveroom.heading` para el título y `waveroom.value_1` para el primer dato destacado.
 
 Los botones enlazan al producto elegido. Si falta, se busca el producto con identificador `audifonos` y, si tampoco existe, se enlaza al catálogo. El nombre del producto real tiene prioridad sobre `featured_title`. La fotografía predeterminada es la del diseño de audífonos.
+
+## Menú principal
+
+La plantilla de página es `templates/page.wave-landing.json`. La colección predeterminada usa `templates/collection.json`. Ambas comparten el diseño `theme.wave`.
+
+En el menú principal de Shopify, enlaza **Catálogo** a todos los productos y **Audífonos** a la página con la plantilla `wave-landing`. Los enlaces directos se conservan aunque el identificador sea diferente. Si el menú aún usa anclas, la cabecera resuelve `#catalogo` al catálogo y `#audifonos` a la página con identificador `audifonos` cuando existe.

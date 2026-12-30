@@ -1,0 +1,35 @@
+{
+  "layout": "theme.wave",
+  "sections": {
+    "main": {
+      "type": "wave-landing",
+      "settings": {
+        "eyebrow": "Serie 01 / Audífonos",
+        "heading": "Silencio.",
+        "heading_accent": "Y luego, todo.",
+        "text": "Aísla el ruido con Wave 01 y vuelve a escuchar todos los detalles de tu música.",
+        "button_label": "Conocer Wave 01",
+        "counter": "01 / 03",
+        "featured_label": "01 / Destacado",
+        "featured_title": "Wave 01",
+        "kicker": "02 / Ingeniería Wave 01",
+        "headline": "Tu música, sin distracciones.",
+        "value_1": "40 h",
+        "title_1": "De autonomía",
+        "detail_1": "Más tiempo para escuchar, menos tiempo junto al cargador.",
+        "value_2": "ANC",
+        "title_2": "Cancelación activa",
+        "detail_2": "Reduce el ruido exterior cuando quieras concentrarte en tu música.",
+        "value_3": "40 mm",
+        "title_3": "Drivers dinámicos",
+        "detail_3": "Graves definidos, voces claras y espacio para cada instrumento.",
+        "cta": "Descubre Wave 01.",
+        "action": "Ver producto",
+        "accent": "#d5fa43"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
