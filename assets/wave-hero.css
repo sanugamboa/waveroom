@@ -1,0 +1,221 @@
+/* Hero de WAVEROOM. Medidas de Figma (nodo 1:1171, lienzo de 1280px). */
+.wave-hero {
+  --wave-hero-gutter: clamp(1.25rem, 5.55vw, 5rem);
+  --wave-hero-photo-height: clamp(20rem, 88vw, 32rem);
+
+  position: relative;
+  overflow: hidden;
+  background-color: var(--wave-hero-background);
+  color: var(--wave-hero-foreground);
+  font-family: 'Manrope', sans-serif;
+  text-align: left;
+}
+
+/* Móvil: el texto va arriba y la foto debajo, sin superponerse */
+.wave-hero__media {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--wave-hero-photo-height);
+}
+
+/* Degradado que funde la foto con el fondo */
+.wave-hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--wave-hero-background), transparent 25%);
+  opacity: var(--wave-hero-overlay);
+}
+
+.wave-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--wave-hero-image-x-mobile) center;
+}
+
+.wave-hero__inner {
+  position: relative;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: 3rem var(--wave-hero-gutter) 1.5rem;
+}
+
+/* Reserva el espacio de la foto; la barra inferior queda sobre ella */
+.wave-hero__content {
+  padding-bottom: calc(var(--wave-hero-photo-height) - 4.25rem);
+}
+
+.wave-hero__eyebrow,
+.wave-hero__counter,
+.wave-hero__featured-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.wave-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--wave-hero-accent);
+}
+
+.wave-hero__eyebrow::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+
+.wave-hero__title {
+  margin-top: 1.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: calc(clamp(2.75rem, 15.5vw, 4.5rem) * var(--wave-hero-title-scale));
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+
+.wave-hero__title > span {
+  display: block;
+}
+
+.wave-hero__title > .wave-hero__title-accent {
+  color: var(--wave-hero-accent);
+}
+
+.wave-hero__text {
+  max-width: 21em;
+  margin-block: 1.25rem 1.75rem;
+  color: var(--wave-hero-secondary);
+  font-size: var(--wave-hero-text-size);
+  line-height: 1.75;
+}
+
+.wave-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--wave-hero-accent);
+  color: var(--wave-hero-background);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.25rem;
+  text-decoration: none;
+}
+
+.wave-hero__button:hover {
+  background-color: var(--wave-hero-foreground);
+}
+
+.wave-hero__button path,
+.wave-hero__featured path {
+  stroke: currentcolor;
+}
+
+.wave-hero__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wave-hero__counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: color-mix(in srgb, var(--wave-hero-secondary) 96%, black);
+  white-space: nowrap;
+}
+
+.wave-hero__counter::before {
+  content: '';
+  width: 1.5rem;
+  height: 1px;
+  background-color: var(--wave-hero-accent);
+}
+
+.wave-hero__featured {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--wave-hero-accent);
+  color: inherit;
+  text-decoration: none;
+}
+
+.wave-hero__featured-copy > span {
+  display: block;
+}
+
+.wave-hero__featured-copy > .wave-hero__featured-label {
+  color: var(--wave-hero-accent);
+}
+
+.wave-hero__featured-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+}
+
+.wave-hero__featured:hover .wave-hero__featured-title {
+  text-decoration: underline;
+}
+
+.wave-hero a:focus-visible {
+  outline: 2px solid var(--wave-hero-foreground);
+  outline-offset: 4px;
+}
+
+/* Tablet y escritorio: composición de Figma, con el texto sobre la foto */
+@media (min-width: 768px) {
+  .wave-hero__media {
+    inset: 0 0 0 14%;
+    height: auto;
+  }
+
+  /* El degradado de Figma se mide sobre todo el hero, no solo sobre la foto */
+  .wave-hero__media::after {
+    inset: 0 0 0 calc(-14% / 0.86);
+    background: linear-gradient(to right, var(--wave-hero-background) 24%, transparent 62%);
+  }
+
+  .wave-hero__image {
+    object-position: var(--wave-hero-image-x) center;
+  }
+
+  .wave-hero__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 575px en el lienzo de 1280px; crece con la pantalla para no recortar la foto */
+    min-height: clamp(35.9375rem, 44.92vw, 50rem);
+    padding-block: 6.25rem;
+  }
+
+  .wave-hero__content {
+    padding-bottom: 0;
+  }
+
+  .wave-hero__title {
+    font-size: calc(clamp(3.5rem, 7.45vw, 6.75rem) * var(--wave-hero-title-scale));
+  }
+
+  .wave-hero__bar {
+    position: absolute;
+    inset: auto var(--wave-hero-gutter) 1.5rem;
+  }
+}

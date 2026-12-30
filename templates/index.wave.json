@@ -1,0 +1,41 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "wave-hero",
+      "settings": {
+        "eyebrow": "Audio de alta fidelidad",
+        "heading": "Siente cada",
+        "heading_accent": "frecuencia.",
+        "heading_size": 100,
+        "text": "Audio premium para quienes escuchan diferente. Menos ruido, más música.",
+        "text_size": 16,
+        "button_label": "Explorar catálogo",
+        "button_link": "",
+        "image_position": 50,
+        "image_position_mobile": 76,
+        "overlay_opacity": 100,
+        "image_alt": "",
+        "product": "audifonos",
+        "featured_label": "01 / Destacado",
+        "featured_title": "Wave 01",
+        "counter": "01 / 03",
+        "background_color": "#101010",
+        "text_color": "#f6f4ed",
+        "secondary_color": "#d2d0c8",
+        "accent_color": "#d5fa43"
+      }
+    }
+  },
+  "order": [
+    "hero"
+  ]
+}

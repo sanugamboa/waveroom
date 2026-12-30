@@ -1,0 +1,324 @@
+{%- comment -%}
+  Hero principal de WAVEROOM: antetítulo, título en dos líneas, texto,
+  botón y enlace al producto destacado sobre una foto a sangre.
+  Todo el contenido se edita desde el editor de temas de Shopify.
+{%- endcomment -%}
+
+{%- liquid
+  assign image = section.settings.image
+  assign image_mobile = section.settings.image_mobile
+  assign featured_product = section.settings.product
+
+  # Solo el primer hero de la página lleva h1 y carga prioritaria
+  assign title_tag = 'h1'
+  assign loading = 'eager'
+  assign fetchpriority = 'high'
+  if section.index > 1
+    assign title_tag = 'h2'
+    assign loading = 'lazy'
+    assign fetchpriority = 'auto'
+  endif
+
+  # Sin enlace propio, el botón lleva al catálogo completo
+  assign button_url = section.settings.button_link | default: routes.all_products_collection_url
+
+  # Con un producto elegido, el destacado usa su nombre y su URL reales
+  assign featured_title = featured_product.title | default: section.settings.featured_title
+  # El texto alternativo propio manda; si falta, el de la imagen; si no, el producto
+  assign image_alt = section.settings.image_alt | default: image.alt | default: featured_title
+
+  assign featured_url = featured_product.url | default: routes.all_products_collection_url
+-%}
+
+{{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
+{{ 'wave-hero.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="wave-hero"
+  style="
+    --wave-hero-background: {{ section.settings.background_color }};
+    --wave-hero-foreground: {{ section.settings.text_color }};
+    --wave-hero-secondary: {{ section.settings.secondary_color }};
+    --wave-hero-accent: {{ section.settings.accent_color }};
+    --wave-hero-title-scale: {{ section.settings.heading_size | divided_by: 100.0 }};
+    --wave-hero-text-size: {{ section.settings.text_size | divided_by: 16.0 }}rem;
+    --wave-hero-image-x: {{ section.settings.image_position }}%;
+    --wave-hero-image-x-mobile: {{ section.settings.image_position_mobile }}%;
+    --wave-hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  "
+>
+  <picture class="wave-hero__media">
+    {%- if image_mobile != blank -%}
+      <source
+        media="(max-width: 767px)"
+        srcset="{{ image_mobile | image_url: width: 750 }} 750w, {{ image_mobile | image_url: width: 1100 }} 1100w"
+        sizes="100vw"
+      >
+    {%- endif -%}
+    {%- if image != blank -%}
+      {{
+        image
+        | image_url: width: 2400
+        | image_tag:
+          class: 'wave-hero__image',
+          widths: '750, 1100, 1500, 1920, 2400',
+          sizes: '(max-width: 767px) 100vw, 86vw',
+          loading: loading,
+          fetchpriority: fetchpriority,
+          alt: image_alt
+      }}
+    {%- else -%}
+      {%- comment -%} Foto del diseño, mientras no se elija otra en el editor {%- endcomment -%}
+      <img
+        class="wave-hero__image"
+        src="{{ 'wave-hero-headphones.jpg' | asset_url }}"
+        alt="{{ image_alt | escape }}"
+        width="1101"
+        height="575"
+        loading="{{ loading }}"
+        fetchpriority="{{ fetchpriority }}"
+      >
+    {%- endif -%}
+  </picture>
+
+  <div class="wave-hero__inner">
+    <div class="wave-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="wave-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank or section.settings.heading_accent != blank %}
+        <{{ title_tag }} class="wave-hero__title">
+          {% if section.settings.heading != blank %}
+            <span>{{ section.settings.heading | escape }}</span>
+          {% endif %}
+          {% if section.settings.heading_accent != blank %}
+            <span class="wave-hero__title-accent">{{ section.settings.heading_accent | escape }}</span>
+          {% endif %}
+        </{{ title_tag }}>
+      {% endif %}
+
+      {% if section.settings.text != blank %}
+        <p class="wave-hero__text">{{ section.settings.text | escape | newline_to_br }}</p>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a class="wave-hero__button" href="{{ button_url }}">
+          {{ section.settings.button_label | escape }}
+          <span aria-hidden="true">{{ 'wave-icon-arrow-right.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="wave-hero__bar">
+      {% if section.settings.counter != blank %}
+        <p class="wave-hero__counter">{{ section.settings.counter | escape }}</p>
+      {% endif %}
+
+      {% if featured_title != blank %}
+        <a class="wave-hero__featured" href="{{ featured_url }}">
+          <span class="wave-hero__featured-copy">
+            <span class="wave-hero__featured-label">{{ section.settings.featured_label | escape }}</span>
+            <span class="wave-hero__featured-title">{{ featured_title | escape }}</span>
+          </span>
+          <span aria-hidden="true">{{ 'wave-icon-arrow-up-right.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wave hero",
+  "tag": "section",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Textos"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Antetítulo",
+      "default": "Audio de alta fidelidad"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título, línea 1",
+      "default": "Siente cada"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Título, línea 2 (color de acento)",
+      "default": "frecuencia."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Tamaño del título",
+      "min": 50,
+      "max": 130,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Texto",
+      "default": "Audio premium para quienes escuchan diferente. Menos ruido, más música."
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Tamaño del texto",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Botón"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto del botón",
+      "default": "Explorar catálogo",
+      "info": "Vacío: oculta el botón."
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Enlace del botón",
+      "info": "Vacío: lleva al catálogo completo."
+    },
+    {
+      "type": "header",
+      "content": "Imagen"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen",
+      "info": "Recomendado: 2400 x 1254 px, con el producto a la derecha. Vacío: usa la foto del diseño."
+    },
+    {
+      "type": "range",
+      "id": "image_position",
+      "label": "Encuadre horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 50,
+      "info": "0 % muestra el lado izquierdo de la imagen; 100 %, el derecho."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Imagen en móvil",
+      "info": "Vacío: usa la imagen principal."
+    },
+    {
+      "type": "range",
+      "id": "image_position_mobile",
+      "label": "Encuadre horizontal en móvil",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Intensidad del degradado",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "info": "Oscurece la zona del texto para que se lea bien."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Texto alternativo",
+      "info": "Breve: qué comunica la imagen. Vacío: usa el de la imagen o el nombre del producto."
+    },
+    {
+      "type": "header",
+      "content": "Producto destacado"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Producto"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Etiqueta",
+      "default": "01 / Destacado"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Nombre sin producto elegido",
+      "default": "Wave 01"
+    },
+    {
+      "type": "text",
+      "id": "counter",
+      "label": "Contador",
+      "default": "01 / 03",
+      "info": "Vacío: oculta el contador."
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo",
+      "default": "#101010"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Título",
+      "default": "#F6F4ED"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "label": "Texto secundario",
+      "default": "#D2D0C8"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Acento",
+      "default": "#D5FA43"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wave hero"
+    }
+  ]
+}
+{% endschema %}
