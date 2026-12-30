@@ -36,16 +36,22 @@ No se usó Figma MCP. El Shopify Dev MCP se ejecutó en el entorno en la nube de
 `shopify theme dev` rechazó `templates/index.wave.json`: "El tipo de sección 'wave-hero' no hace referencia a una sección de archivo existente". El registro del CLI no muestra ningún intento de subir `sections/wave-hero.liquid`.
 
 - **Causa probable:** la carpeta `sections/` se creó con el servidor ya iniciado y el CLI no la vigilaba.
-- **Solución propuesta:** reiniciar `shopify theme dev`. Pendiente de confirmar.
+- **Solución:** reiniciar `shopify theme dev`. Tras el reinicio, `/?view=wave` responde con código 200 y el error no vuelve a aparecer en el registro del CLI.
 
 ## Limitación identificada
 
 `validate_theme` y Theme Check dieron por válido el bloque de MCP-001: comprueban el código, no si el editor muestra los settings.
 
-## Pendiente
+## Comprobación en la tienda
 
-- Abrir el editor de temas y confirmar que los cambios se ven y se guardan.
+- El editor de temas guardó los settings: `templates/index.wave.json` contiene ahora sus valores y un producto destacado (`audifonos`) elegido por el usuario.
+- La página del producto (`/products/audifonos`) responde con código 200.
+- El usuario dio la prueba por superada.
+
+## Sin comprobar
+
+- Elegir una imagen propia en los settings.
 
 ## Resultado
 
-Sección implementada y validada fuera de la tienda; falta la prueba en el editor.
+Prueba superada: el hero se muestra en la tienda de desarrollo y se edita desde el editor de temas.

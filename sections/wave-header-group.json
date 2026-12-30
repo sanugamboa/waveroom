@@ -1,0 +1,32 @@
+{
+  "type": "header",
+  "name": "Wave cabecera",
+  "sections": {
+    "announcement": {
+      "type": "wave-announcement",
+      "settings": {
+        "text": "ENVÍO GRATIS EN PEDIDOS DESDE 99 €",
+        "show_icon": true,
+        "background_color": "#D5FA43",
+        "text_color": "#101010"
+      }
+    },
+    "header": {
+      "type": "wave-header",
+      "settings": {
+        "logo_width": 160,
+        "brand_name": "WAVEROOM",
+        "brand_suffix": "®",
+        "menu": "main-menu",
+        "show_search": true,
+        "background_color": "#101010",
+        "text_color": "#F6F4ED",
+        "accent_color": "#D5FA43"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

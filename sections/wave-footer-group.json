@@ -1,0 +1,24 @@
+{
+  "type": "footer",
+  "name": "Wave pie",
+  "sections": {
+    "footer": {
+      "type": "wave-footer",
+      "settings": {
+        "logo_width": 160,
+        "brand_name": "WAVEROOM",
+        "brand_suffix": "®",
+        "tagline": "Menos ruido, más música.",
+        "menu": "main-menu",
+        "copyright": "WAVEROOM®",
+        "background_color": "#101010",
+        "text_color": "#F6F4ED",
+        "secondary_color": "#D2D0C8",
+        "accent_color": "#D5FA43"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,30 @@
+{% doc %}
+  Encabezado de sección de WAVEROOM: antetítulo, título y enlace opcional.
+
+  @param {string} [eyebrow] - Antetítulo
+  @param {string} [heading] - Título
+  @param {string} [link_label] - Texto del enlace; vacío, no se muestra
+  @param {string} [link_url] - Destino del enlace
+
+  @example
+  {% render 'wave-section-head', eyebrow: '01 / Explora', heading: 'Encuentra tu sonido.' %}
+{% enddoc %}
+
+{%- if eyebrow != blank or heading != blank or link_label != blank -%}
+  <div class="wave-head">
+    <div class="wave-head__copy">
+      {% if eyebrow != blank %}
+        <p class="wave-head__eyebrow wave-mono">{{ eyebrow | escape }}</p>
+      {% endif %}
+      {% if heading != blank %}
+        <h2 class="wave-head__title">{{ heading | escape }}</h2>
+      {% endif %}
+    </div>
+    {% if link_label != blank %}
+      <a class="wave-head__link" href="{{ link_url }}">
+        <span>{{ link_label | escape }}</span>
+        <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-arrow-link.svg' | inline_asset_content }}</span>
+      </a>
+    {% endif %}
+  </div>
+{%- endif -%}

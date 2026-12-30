@@ -8,6 +8,7 @@
  * ------------------------------------------------------------
  */
 {
+  "layout": "theme.wave",
   "sections": {
     "hero": {
       "type": "wave-hero",
@@ -33,9 +34,144 @@
         "secondary_color": "#d2d0c8",
         "accent_color": "#d5fa43"
       }
+    },
+    "categories": {
+      "type": "wave-categories",
+      "blocks": {
+        "category_1": {
+          "type": "category",
+          "settings": {
+            "collection": "auriculares",
+            "title": "Audífonos"
+          }
+        },
+        "category_2": {
+          "type": "category",
+          "settings": {
+            "collection": "altavoces",
+            "title": "Altavoces"
+          }
+        },
+        "category_3": {
+          "type": "category",
+          "settings": {
+            "collection": "ear-buds",
+            "title": "Earbuds"
+          }
+        }
+      },
+      "block_order": [
+        "category_1",
+        "category_2",
+        "category_3"
+      ],
+      "settings": {
+        "eyebrow": "01 / Explora",
+        "heading": "Encuentra tu sonido.",
+        "link_label": "Ver todo el catálogo",
+        "link": "",
+        "show_numbers": true,
+        "background_color": "#f6f4ed",
+        "text_color": "#101010",
+        "card_color": "#eae6dc",
+        "label_color": "#f6f4ed"
+      }
+    },
+    "benefits": {
+      "type": "wave-benefits",
+      "blocks": {
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "text": "Envío gratis desde 99 €",
+            "link": ""
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "text": "30 días para devoluciones",
+            "link": ""
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "text": "2 años de garantía",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "benefit_1",
+        "benefit_2",
+        "benefit_3"
+      ],
+      "settings": {
+        "background_color": "#f6f4ed",
+        "text_color": "#101010",
+        "border_color": "#d1cfc9"
+      }
+    },
+    "products": {
+      "type": "wave-products",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product": "audifonos",
+            "badge": "Insignia",
+            "description": "Audífonos inalámbricos con cancelación activa",
+            "title": "Wave 01",
+            "price": "299 €"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product": "pulse-02",
+            "badge": "Portátil",
+            "description": "Altavoz portátil con sonido de 360°",
+            "title": "Pulse 02",
+            "price": "179 €"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product": "echo-buds",
+            "badge": "True wireless",
+            "description": "Earbuds inalámbricos con estuche de carga",
+            "title": "Echo Buds",
+            "price": "129 €"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "settings": {
+        "eyebrow": "02 / Selección",
+        "heading": "Los esenciales.",
+        "link_label": "",
+        "link": "",
+        "background_color": "#f6f4ed",
+        "text_color": "#101010",
+        "secondary_color": "#57564e",
+        "card_color": "#eae6dc",
+        "label_color": "#f6f4ed"
+      }
     }
   },
   "order": [
-    "hero"
+    "hero",
+    "categories",
+    "benefits",
+    "products"
   ]
 }

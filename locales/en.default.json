@@ -67,5 +67,27 @@
     "submit": "Search",
     "no_results_html": "No results found for {{ terms }}",
     "results_for_html": "{{ count }} results found for {{ terms }}"
+  },
+  "wave": {
+    "skip_to_content": "Skip to content",
+    "home_link": "{{ name }}, home",
+    "header": {
+      "navigation": "Main navigation",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": {
+        "one": "Cart, {{ count }} item",
+        "other": "Cart, {{ count }} items"
+      }
+    },
+    "footer": {
+      "navigation": "Footer navigation"
+    },
+    "product": {
+      "from_price_html": "From {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "sold_out": "Sold out"
+    }
   }
 }

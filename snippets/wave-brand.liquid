@@ -1,0 +1,34 @@
+{% doc %}
+  Marca de WAVEROOM enlazada al inicio: logotipo propio o, si no hay,
+  la onda del diseño con el nombre en texto.
+
+  @param {image} [logo] - Logotipo que sustituye a la onda y al nombre
+  @param {number} [logo_width] - Ancho del logotipo en píxeles
+  @param {string} [name] - Nombre de la marca; vacío, usa el de la tienda
+  @param {string} [suffix] - Símbolo en superíndice, como ®
+
+  @example
+  {% render 'wave-brand', name: 'WAVEROOM', suffix: '®' %}
+{% enddoc %}
+
+{%- liquid
+  assign brand_name = name | default: shop.name
+  assign width = logo_width | default: 160
+  assign width_2x = width | times: 2
+-%}
+
+<a
+  class="wave-brand"
+  href="{{ routes.root_url }}"
+  aria-label="{{ 'wave.home_link' | t: name: brand_name | escape }}"
+>
+  {%- if logo != blank -%}
+    {{ logo | image_url: width: width_2x | image_tag: class: 'wave-brand__logo', width: width, height: nil, alt: '', loading: 'eager' }}
+  {%- else -%}
+    <span class="wave-brand__mark" aria-hidden="true">{{ 'wave-logo-mark.svg' | inline_asset_content }}</span>
+    <span class="wave-brand__name">
+      {{- brand_name | escape -}}
+      {%- if suffix != blank -%}<sup>{{ suffix | escape }}</sup>{%- endif -%}
+    </span>
+  {%- endif -%}
+</a>

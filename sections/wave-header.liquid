@@ -1,0 +1,171 @@
+{%- comment -%} Cabecera de WAVEROOM. role="banner" en un div: base.css da estilo a toda etiqueta header. {%- endcomment -%}
+
+{{ 'wave-fonts.css' | asset_url | stylesheet_tag }}
+{{ 'wave-sections.css' | asset_url | stylesheet_tag }}
+
+{%- assign menu = section.settings.menu -%}
+
+{%- capture menu_links -%}
+  {%- for link in menu.links -%}
+    <li>
+      <a
+        class="wave-header__link"
+        href="{{ link.url }}"
+        {% if link.current %}
+          aria-current="page"
+        {% elsif link.active %}
+          aria-current="true"
+        {% endif %}
+      >
+        {{- link.title | escape -}}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div
+  class="wave-header"
+  role="banner"
+  style="
+    --wave-background: {{ section.settings.background_color }};
+    --wave-foreground: {{ section.settings.text_color }};
+    --wave-accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="wave-header__inner">
+    {% render 'wave-brand',
+      logo: section.settings.logo,
+      logo_width: section.settings.logo_width,
+      name: section.settings.brand_name,
+      suffix: section.settings.brand_suffix
+    %}
+
+    {% if menu.links.size > 0 %}
+      <nav class="wave-header__nav" aria-label="{{ 'wave.header.navigation' | t }}">
+        <ul role="list">
+          {{ menu_links }}
+        </ul>
+      </nav>
+    {% endif %}
+
+    <div class="wave-header__actions">
+      {% if section.settings.show_search %}
+        <a class="wave-header__action" href="{{ routes.search_url }}" aria-label="{{ 'wave.header.search' | t }}">
+          <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-search.svg' | inline_asset_content }}</span>
+        </a>
+      {% endif %}
+
+      <a
+        class="wave-header__action"
+        href="{{ routes.cart_url }}"
+        aria-label="{{ 'wave.header.cart' | t: count: cart.item_count }}"
+      >
+        <span class="wave-icon" aria-hidden="true">{{ 'wave-icon-bag.svg' | inline_asset_content }}</span>
+        <span class="wave-header__count" aria-hidden="true">{{ cart.item_count }}</span>
+      </a>
+
+      {% if menu.links.size > 0 %}
+        <details class="wave-header__menu">
+          <summary class="wave-header__action" aria-label="{{ 'wave.header.menu' | t }}">
+            <span class="wave-header__burger" aria-hidden="true"></span>
+          </summary>
+          <nav class="wave-header__panel" aria-label="{{ 'wave.header.navigation' | t }}">
+            <ul role="list">
+              {{ menu_links }}
+            </ul>
+          </nav>
+        </details>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wave cabecera",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Marca"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logotipo",
+      "info": "Vacío: usa la onda y el nombre del diseño."
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Ancho del logotipo",
+      "default": 160,
+      "min": 60,
+      "max": 260,
+      "step": 10,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre",
+      "default": "WAVEROOM",
+      "info": "Vacío: usa el nombre de la tienda."
+    },
+    {
+      "type": "text",
+      "id": "brand_suffix",
+      "label": "Símbolo tras el nombre",
+      "default": "®"
+    },
+    {
+      "type": "header",
+      "content": "Navegación"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú",
+      "default": "main-menu",
+      "info": "Se muestran los enlaces del primer nivel."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Mostrar buscador",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colores"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Fondo",
+      "default": "#101010"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Texto e iconos",
+      "default": "#F6F4ED"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Acento",
+      "default": "#D5FA43"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wave cabecera"
+    }
+  ]
+}
+{% endschema %}
